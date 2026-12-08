@@ -13,7 +13,7 @@
     "next": "Sıradaki",
     "donate": "Bağış",
     "donateNow": "Bağış yap",
-    "scroll": "Kapıdan girin",
+    "scroll": "Buyurun",
     "home": "Ana sayfaya dön",
     "todo": "eklenecek"
   },
@@ -187,7 +187,7 @@
         "todo": true
       },
       {
-        "title": "Rehberlik",
+        "title": "Manevi rehberlik",
         "text": "Cenaze, nikâh ve dinî sorularınızda imamımız yanınızda.",
         "meta": "Randevuyla"
       }
@@ -265,7 +265,7 @@
   "spenden": {
     "kicker": "Bağış",
     "title": "Bağış",
-    "lede": "Cemaatimiz bağışlarla ayakta duruyor. PayPal ya da havale ile bağış yapabilirsiniz.",
+    "lede": "Camimiz sizin bağışlarınızla ayakta duruyor. PayPal ya da havale ile bağış yapabilirsiniz.",
     "purposeLabel": "Ne için",
     "purposes": [
       {

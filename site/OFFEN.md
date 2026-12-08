@@ -42,5 +42,6 @@ grep -rn "data-todo\|TODO_\|\"todo\": true" site/src
 - [ ] Fotoregel
 
 ## Neue Kurztexte (nicht aus dem Prototyp, bitte prüfen)
-- [ ] „Durch das Tor“ / „Kapıdan girin“ (Hinweis im Hero zum Scrollen)
+- [x] „Durch das Tor“ / „Buyurun“ (Hinweis im Hero zum Scrollen), TR von Selim bestätigt
+- [ ] Türkischer Vereinsname im Fließtext („Bad Segeberg DİTİB Türk İslam Cemiyeti“?) mit dem Vorstand klären
 - [ ] Türkische Fassungen von: „Für heute liegen noch keine Zeiten vor“, Countdown „{h} sa. {m} dk. sonra“, „PayPal hesabı henüz teyit edilmedi“, „Kopyalandı“, 404-Seite, Hinweis auf den Rechtsseiten
