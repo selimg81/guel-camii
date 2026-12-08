@@ -1,0 +1,71 @@
+---
+/**
+ * Bildfläche. Solange kein Foto da ist: beschrifteter Platzhalter (Motiv + Format) mit
+ * Lichtstimmung. Später: <Photo ...><Image src={...} alt="..." /></Photo> (Astro-Bildpipeline, AVIF/WebP).
+ */
+interface Props {
+  shape?: 'arch' | 'rect';
+  ratio?: string; // z. B. '4/5', '21/8'
+  format: string;
+  motiv: string;
+  tone?: 'gul' | 'kalk';
+  light?: 'morgen' | 'seite' | 'abend' | 'gegen';
+  class?: string;
+  caption?: boolean;
+}
+const { shape = 'rect', ratio = '4/5', format, motiv, tone = 'gul', light = 'seite', class: cls = '', caption = true } = Astro.props;
+const hasImage = Astro.slots.has('default');
+const ratioCls = 'r-' + ratio.replace('/', '-');
+---
+<figure class:list={['ph', `ph-${shape}`, `ph-${tone}`, `ph-${light}`, ratioCls, cls, { 'arch-shape': shape === 'arch' }]} data-todo={hasImage ? undefined : 'foto'}>
+  <div class="ph-box arch-fill">
+    <div class="ph-img" data-parallax>
+      {hasImage ? <slot /> : <span class="ph-rows" aria-hidden="true" />}
+    </div>
+  </div>
+  {!hasImage && caption && (
+    <figcaption class="ph-cap">
+      <span class="ph-format">{format}</span>
+      <span class="ph-motiv">{motiv}</span>
+    </figcaption>
+  )}
+</figure>
+<style>
+  .ph { position: relative; margin: 0; width: 100%; }
+  .r-4-5 { aspect-ratio: 4 / 5; }
+  .r-3-2 { aspect-ratio: 3 / 2; }
+  .r-16-9 { aspect-ratio: 16 / 9; }
+  .r-21-8 { aspect-ratio: 21 / 8; }
+  .r-2-3 { aspect-ratio: 2 / 3; }
+  .ph-box { position: absolute; inset: 0; overflow: hidden; }
+  .ph-rect .ph-box { -webkit-mask: none; mask: none; }
+  .ph-img { position: absolute; inset: -8% 0; will-change: transform; }
+  .ph-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Lichtstimmungen statt Grauflächen: so wirkt der Entwurf schon wie Raum. */
+  .ph-gul .ph-img { background-color: var(--gul-dk); }
+  .ph-kalk .ph-img { background-color: #d9d0c3; }
+  .ph-gul.ph-morgen .ph-img { background-image: radial-gradient(60% 45% at 50% 22%, rgb(244 163 181 / 0.34), transparent 70%), radial-gradient(90% 70% at 50% 0%, #6e1d38, transparent 75%), linear-gradient(#4e0f24, #2a0814); }
+  .ph-gul.ph-seite .ph-img { background-image: radial-gradient(70% 60% at 12% 35%, rgb(239 235 228 / 0.2), transparent 65%), linear-gradient(100deg, #5d1630, #2a0814 80%); }
+  .ph-gul.ph-abend .ph-img { background-image: radial-gradient(55% 40% at 50% 70%, rgb(194 146 75 / 0.38), transparent 70%), linear-gradient(#2c1631, #3a0a1a 60%, #2a0814); }
+  .ph-gul.ph-gegen .ph-img { background-image: radial-gradient(50% 50% at 50% 40%, rgb(239 235 228 / 0.26), transparent 70%), linear-gradient(#4e0f24, #2a0814); }
+  .ph-kalk.ph-morgen .ph-img, .ph-kalk.ph-gegen .ph-img { background-image: radial-gradient(60% 50% at 50% 20%, #f6f2ec, transparent 70%), linear-gradient(#ddd4c7, #c9bcab); }
+  .ph-kalk.ph-seite .ph-img { background-image: radial-gradient(70% 60% at 85% 30%, #f7f3ed, transparent 65%), linear-gradient(260deg, #dcd3c6, #bfb09d); }
+  .ph-kalk.ph-abend .ph-img { background-image: radial-gradient(55% 45% at 50% 75%, #e9cf9f, transparent 70%), linear-gradient(#cfc4b5, #a99883); }
+
+  /* angedeutete Teppich-Reihenlinien */
+  .ph-rows { position: absolute; inset: 55% 0 0; background: repeating-linear-gradient(180deg, transparent 0 22px, rgb(239 235 228 / 0.06) 22px 23px); mask-image: linear-gradient(transparent, #000 60%); -webkit-mask-image: linear-gradient(transparent, #000 60%); }
+  .ph-kalk .ph-rows { background: repeating-linear-gradient(180deg, transparent 0 22px, rgb(78 15 36 / 0.07) 22px 23px); }
+
+  .ph-cap {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+    padding: clamp(14px, 2vw, 22px);
+    display: grid; gap: 4px;
+    font-size: var(--t-xs); line-height: 1.4;
+    color: var(--kalk);
+  }
+  .ph-kalk .ph-cap { color: var(--ink); }
+  .ph-format { font-weight: 600; }
+  .ph-motiv { opacity: 0.82; max-width: 34ch; }
+  .ph-arch .ph-cap { padding-inline: clamp(16px, 8%, 32px); }
+</style>

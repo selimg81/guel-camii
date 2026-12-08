@@ -1,0 +1,420 @@
+{
+  "lang": "de",
+  "meta": {
+    "title": "Gül Camii · Moschee in Bad Segeberg",
+    "description": "Die Gül Camii ist die Moschee der DITIB-Gemeinde in Bad Segeberg. Gebetszeiten, Freitagsgebet, Angebote, Termine, Neubau und Spenden. Gäste sind willkommen.",
+    "ogAlt": "Gül Camii Bad Segeberg, Rose im Tor"
+  },
+  "ui": {
+    "skip": "Zum Inhalt",
+    "menu": "Menü",
+    "close": "Schließen",
+    "language": "Sprache",
+    "next": "Als Nächstes",
+    "donate": "Spenden",
+    "donateNow": "Jetzt spenden",
+    "scroll": "Durch das Tor",
+    "home": "Zur Startseite",
+    "todo": "folgt"
+  },
+  "nav": [
+    {
+      "id": "zeiten",
+      "short": "Gebetszeiten",
+      "long": "Gebetszeiten"
+    },
+    {
+      "id": "cuma",
+      "short": "Freitag",
+      "long": "Freitagsgebet"
+    },
+    {
+      "id": "angebote",
+      "short": "Angebote",
+      "long": "Angebote"
+    },
+    {
+      "id": "termine",
+      "short": "Termine",
+      "long": "Termine"
+    },
+    {
+      "id": "neubau",
+      "short": "Neubau",
+      "long": "Neubau"
+    },
+    {
+      "id": "spenden",
+      "short": "Spenden",
+      "long": "Spenden",
+      "menuOnly": true
+    },
+    {
+      "id": "ueber",
+      "short": "Über uns",
+      "long": "Über uns"
+    },
+    {
+      "id": "besuch",
+      "short": "Zu Besuch",
+      "long": "Zu Besuch",
+      "menuOnly": true
+    },
+    {
+      "id": "kontakt",
+      "short": "Kontakt",
+      "long": "Kontakt"
+    }
+  ],
+  "hero": {
+    "slogan": "Deine Moschee in Bad Segeberg.",
+    "lede": "Hier wird fünfmal am Tag gebetet. Wir lernen zusammen und feiern unsere Feste. Gäste sind willkommen, auch ohne Anlass.",
+    "visit": "So besuchen Sie uns",
+    "photo": {
+      "format": "Foto folgt, Hochformat 4:5",
+      "motiv": "Der leere Gebetsraum im Morgenlicht, die Reihenlinien im Teppich im Gegenlicht."
+    },
+    "photos": [
+      {
+        "format": "Foto folgt, Hochformat 4:5",
+        "motiv": "Hände mit Gebetskette auf dem Teppich, Seitenlicht."
+      },
+      {
+        "format": "Foto folgt, Hochformat 4:5",
+        "motiv": "Die Gebetsnische (Mihrab), Detail des Bogens im Seitenlicht."
+      }
+    ]
+  },
+  "zeiten": {
+    "kicker": "Gebetszeiten heute",
+    "title": "Gebetszeiten heute",
+    "example": "Beispielzeiten",
+    "nextLabel": "Als Nächstes",
+    "countdown": "in {h} Std. {m} Min.",
+    "countdownMin": "in {m} Min.",
+    "countdownNow": "jetzt",
+    "tomorrow": "morgen",
+    "now": "Jetzt",
+    "note": "Die Zeiten sind Beispiele. Die echten Zeiten kommen aus dem Gebetskalender der Gemeinde.",
+    "noData": "Für heute liegen noch keine Zeiten vor.",
+    "names": [
+      {
+        "tr": "İmsak",
+        "de": "Morgengebet"
+      },
+      {
+        "tr": "Güneş",
+        "de": "Sonnenaufgang"
+      },
+      {
+        "tr": "Öğle",
+        "de": "Mittagsgebet"
+      },
+      {
+        "tr": "İkindi",
+        "de": "Nachmittagsgebet"
+      },
+      {
+        "tr": "Akşam",
+        "de": "Abendgebet"
+      },
+      {
+        "tr": "Yatsı",
+        "de": "Nachtgebet"
+      }
+    ]
+  },
+  "cuma": {
+    "kicker": "Cuma namazı",
+    "title": "Das Freitagsgebet, jede Woche zur Mittagszeit.",
+    "text": "Freitags kommt die ganze Gemeinde zusammen. Vor dem Gebet hält der Imam die Predigt, die Hutbe. Es wird voll, kommen Sie deshalb lieber etwas früher.",
+    "marquee": "Hayırlı cumalar",
+    "facts": [
+      {
+        "label": "Hutbe",
+        "value": "Uhrzeit folgt",
+        "todo": true
+      },
+      {
+        "label": "Sprache",
+        "value": "wird ergänzt",
+        "todo": true
+      },
+      {
+        "label": "Parken",
+        "value": "Hinweis folgt",
+        "todo": true
+      }
+    ],
+    "card": {
+      "kicker": "Diese Woche · Freitag",
+      "title": "Hayırlı cumalar",
+      "hutbe": "Hutbe beginnt um",
+      "hutbeValue": "Uhrzeit folgt"
+    },
+    "photo": {
+      "format": "Foto folgt, Panorama 21:8",
+      "motiv": "Schuhregal am Eingang, freitags randvoll. Nur Schuhe, keine Personen."
+    }
+  },
+  "angebote": {
+    "kicker": "Angebote",
+    "title": "Was bei uns passiert",
+    "lede": "Eine Moschee ist mehr als ein Gebetsraum. Das ist der Alltag der Gemeinde.",
+    "todoNote": "Welche Angebote es gibt und wann, trägt der Vorstand noch ein.",
+    "items": [
+      {
+        "title": "Gebet",
+        "text": "Fünfmal am Tag in Gemeinschaft, freitags mit Predigt.",
+        "meta": "Täglich"
+      },
+      {
+        "title": "Koranschule",
+        "text": "Kinder lernen hier Koranlesen, Suren und die Grundlagen des Glaubens.",
+        "meta": "Tage folgen",
+        "todo": true
+      },
+      {
+        "title": "Frauen",
+        "text": "Gesprächskreise, Treffen und eigene Projekte der Frauengruppe.",
+        "meta": "Tage folgen",
+        "todo": true
+      },
+      {
+        "title": "Jugend",
+        "text": "Sport, Ausflüge und Gesprächsabende über Glauben und Alltag.",
+        "meta": "Tage folgen",
+        "todo": true
+      },
+      {
+        "title": "Begleitung",
+        "text": "Der Imam ist für Sie da: bei Trauerfällen, Hochzeiten und Fragen zum Glauben.",
+        "meta": "Nach Absprache"
+      }
+    ],
+    "photo": {
+      "format": "Foto folgt, Hochformat 4:5",
+      "motiv": "Kinderhände am Koranpult (Rahle) mit aufgeschlagenem Koran. Keine Gesichter."
+    }
+  },
+  "termine": {
+    "kicker": "Termine",
+    "title": "Termine im Jahr",
+    "lede": "Die Feste und gesegneten Nächte im islamischen Jahr und unsere eigenen Termine. Die genauen Daten stehen hier, sobald sie feststehen.",
+    "items": [
+      {
+        "date": "Datum folgt",
+        "todo": true,
+        "title": "Kermes",
+        "text": "Unser Basar mit Gözleme, Lahmacun, Baklava und Tee. Alle sind eingeladen, der Erlös geht an die Gemeinde.",
+        "photo": {
+          "format": "Foto folgt, Querformat 3:2",
+          "motiv": "Gözleme auf dem Sac, Hände und Teig, Dampf im Gegenlicht."
+        }
+      },
+      {
+        "date": "Ramadan",
+        "title": "Iftar",
+        "text": "Abends brechen wir gemeinsam das Fasten. Nachbarn sind eingeladen."
+      },
+      {
+        "date": "Bayram",
+        "title": "Festgebet",
+        "text": "Am Morgen des Ramadanfests und des Opferfests beten wir zusammen, danach wird gefeiert."
+      },
+      {
+        "date": "5× im Jahr",
+        "title": "Kandil-Nächte",
+        "text": "Gebet, Koranrezitation und Kandil simidi in den fünf gesegneten Nächten."
+      },
+      {
+        "date": "3. Oktober",
+        "title": "Tag der offenen Moschee",
+        "text": "Moscheen in ganz Deutschland öffnen ihre Türen. Führungen, Gespräche, Tee."
+      }
+    ],
+    "insta": "Aktuelles zuerst auf Instagram:",
+    "instaTodo": "Konto folgt"
+  },
+  "neubau": {
+    "kicker": "Neubau",
+    "title": "Wir bauen eine neue Moschee.",
+    "text": "Die Gemeinde ist gewachsen. Im Neubau ist Platz für mehr Menschen beim Freitagsgebet, für den Unterricht und für die Feste. Jede Spende bringt ihn ein Stück näher.",
+    "facts": [
+      {
+        "label": "Grundstück",
+        "value": "wird ergänzt",
+        "todo": true
+      },
+      {
+        "label": "Baubeginn",
+        "value": "wird ergänzt",
+        "todo": true
+      }
+    ],
+    "cta": "Für den Neubau spenden",
+    "visual": {
+      "format": "Ansicht folgt",
+      "motiv": "Platz für eine Zeichnung oder Visualisierung des Neubaus, sobald der Verein sie freigibt."
+    },
+    "photo": {
+      "format": "Foto folgt, Querformat 16:9",
+      "motiv": "Das Grundstück mit Bauschild im Morgennebel."
+    }
+  },
+  "spenden": {
+    "kicker": "Spenden",
+    "title": "Spenden",
+    "lede": "Die Gemeinde lebt von Spenden. Sie können per PayPal oder per Überweisung spenden.",
+    "purposeLabel": "Wofür",
+    "purposes": [
+      {
+        "id": "neubau",
+        "label": "Neubau",
+        "ref": "Spende Neubau"
+      },
+      {
+        "id": "gemeinde",
+        "label": "Gemeinde",
+        "ref": "Spende Gemeinde"
+      }
+    ],
+    "amountLabel": "Betrag",
+    "ownLabel": "Eigener Betrag in Euro",
+    "payBtn": "{n} € mit PayPal spenden",
+    "payPending": "PayPal-Konto wird noch bestätigt",
+    "fee": "PayPal behält eine Gebühr ein. Per Überweisung kommt Ihre Spende vollständig an.",
+    "transfer": "Überweisung",
+    "holder": "Kontoinhaber",
+    "iban": "IBAN",
+    "bic": "BIC",
+    "bicTodo": "folgt",
+    "ref": "Verwendungszweck",
+    "copy": "IBAN kopieren",
+    "copied": "Kopiert",
+    "receipt": "Ob es eine Spendenquittung gibt, ergänzen wir hier."
+  },
+  "ueber": {
+    "kicker": "Über uns",
+    "statement": "Die Gül Camii ist die Moschee der DITIB-Türkisch Islamischen Gemeinde zu Bad Segeberg.",
+    "text": "Hier beten Menschen, die seit Jahrzehnten in Bad Segeberg leben, und solche, die gerade erst angekommen sind. Wir sind offen für alle, die uns kennenlernen wollen.",
+    "facts": [
+      {
+        "label": "Verein seit",
+        "value": "1995"
+      },
+      {
+        "label": "Verband",
+        "value": "DITIB Nord"
+      }
+    ],
+    "photo": {
+      "format": "Foto folgt, Querformat 3:2",
+      "motiv": "Die Moschee von außen bei Tageslicht, Fassade und Eingang."
+    }
+  },
+  "warum": {
+    "kicker": "Warum Gül?",
+    "title": "Gül heißt Rose.",
+    "intro": "In unserer Tradition ist die Rose ein Sinnbild für den Propheten Muhammad (s.a.w.) und für die Liebe zu ihm.",
+    "steps": [
+      {
+        "title": "Das Tor steht offen.",
+        "text": "Unser Zeichen ist ein Spitzbogen, wie man ihn von Moscheetüren und Gebetsnischen kennt. Er steht für ein Haus, das offen ist, für die Gemeinde und für die Nachbarschaft."
+      },
+      {
+        "title": "Darin wächst eine Rose.",
+        "text": "Mit Stiel, Blatt und einer feinen Kante. Wie eine Gemeinde, die wächst."
+      },
+      {
+        "title": "Und im Namen blüht sie weiter.",
+        "text": "Die Punkte auf dem Ü sind zwei Blütenblätter."
+      }
+    ]
+  },
+  "besuch": {
+    "kicker": "Zu Besuch",
+    "title": "Zu Besuch",
+    "lede": "Sie möchten die Moschee kennenlernen? Gern. Hier die Antworten auf die häufigsten Fragen.",
+    "faq": [
+      {
+        "q": "Darf ich die Moschee besuchen, auch wenn ich kein Muslim bin?",
+        "a": "Ja, gern. Am besten außerhalb der Gebetszeiten. Wenn Sie vorher kurz schreiben, nimmt sich jemand Zeit für Sie."
+      },
+      {
+        "q": "Was ziehe ich an?",
+        "a": "Kleidung, die Schultern und Knie bedeckt. Frauen bitten wir im Gebetsraum um ein Kopftuch, wir leihen gern eins."
+      },
+      {
+        "q": "Muss ich die Schuhe ausziehen?",
+        "a": "Ja, vor dem Gebetsraum. Am Eingang stehen Regale dafür."
+      },
+      {
+        "q": "Darf ich fotografieren?",
+        "a": "Den Raum gern. Betende Menschen bitte nicht, und andere Personen nur, wenn sie zustimmen."
+      },
+      {
+        "q": "Wie melde ich eine Schulklasse oder Gruppe an?",
+        "a": "Schreiben Sie uns eine E-Mail mit Wunschtermin und Gruppengröße. Wir melden uns mit einem Termin."
+      }
+    ],
+    "photo": {
+      "format": "Foto folgt, Hochformat 4:5",
+      "motiv": "Teppich im Gebetsraum, ein Lichtstreifen fällt darüber."
+    }
+  },
+  "kontakt": {
+    "kicker": "Kontakt",
+    "title": "Kontakt und Anfahrt",
+    "address": "Adresse",
+    "google": "Route in Google Maps",
+    "apple": "Apple Karten",
+    "mapNote": "Wir binden keine Karte ein. So gehen beim Laden der Seite keine Daten an Kartendienste.",
+    "reach": "Erreichbar",
+    "phoneTodo": "Telefon folgt",
+    "open": "Geöffnet",
+    "openText": "Zu den Gebetszeiten. Besuche außerhalb nach Absprache.",
+    "groups": "Gruppen und Schulklassen",
+    "groupsText": "Schreiben Sie uns mit Wunschtermin und Gruppengröße, wir zeigen Ihnen die Moschee.",
+    "photo": {
+      "format": "Foto folgt, Hochformat 4:5",
+      "motiv": "Der Eingang zur blauen Stunde, Licht warm."
+    }
+  },
+  "footer": {
+    "pages": "Seiten",
+    "links": [
+      {
+        "id": "zeiten",
+        "label": "Gebetszeiten"
+      },
+      {
+        "id": "cuma",
+        "label": "Freitagsgebet"
+      },
+      {
+        "id": "termine",
+        "label": "Termine"
+      },
+      {
+        "id": "spenden",
+        "label": "Spenden"
+      },
+      {
+        "id": "besuch",
+        "label": "Zu Besuch"
+      }
+    ],
+    "legal": "Rechtliches",
+    "impressum": "Impressum",
+    "datenschutz": "Datenschutz",
+    "legalNote": "",
+    "account": "Spendenkonto",
+    "top": "Nach oben"
+  },
+  "notFound": {
+    "title": "Diese Seite gibt es nicht.",
+    "text": "Vielleicht hat sich die Adresse geändert. Von der Startseite aus finden Sie alles.",
+    "back": "Zur Startseite"
+  }
+}

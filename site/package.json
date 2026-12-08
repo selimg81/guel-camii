@@ -1,0 +1,25 @@
+{
+  "name": "guel-camii-website",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "vakitler": "node scripts/vakitler-csv-zu-json.mjs",
+    "icons": "node scripts/icons.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@fontsource/gloock": "^5.3.1",
+    "astro": "^7.4.14",
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

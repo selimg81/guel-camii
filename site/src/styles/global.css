@@ -1,0 +1,153 @@
+@import '@fontsource/gloock/400.css';
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+
+/* ── Tokens ─────────────────────────────────────────────── */
+:root {
+  --gul: #4e0f24;
+  --gul-dk: #3a0a1a;
+  --ink: #2a0814;
+  --kalk: #efebe4;
+  --kalk2: #e6e0d6;
+  --gonca: #f4a3b5;
+  --pirinc: #c2924b;
+  /* Akzent: eine Variable. Umschalten in src/config.ts (AKZENT). */
+  --acc: var(--gonca);
+
+  --line-k: rgb(239 235 228 / 0.2); /* Linie auf Gül */
+  --line-g: rgb(78 15 36 / 0.2); /* Linie auf Kalk */
+  --muted-k: rgb(239 235 228 / 0.72);
+  --muted-g: rgb(42 8 20 / 0.72);
+
+  --d: 'Gloock', 'Times New Roman', serif;
+  --s: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, sans-serif;
+
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --io: cubic-bezier(0.77, 0, 0.175, 1);
+  --drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --hh: 68px;
+  --pad: clamp(20px, 5vw, 64px);
+  --gap: clamp(16px, 2vw, 32px);
+  --max: 1320px;
+  --band: clamp(88px, 12vw, 176px);
+
+  /* Typoskala (Quarte, 1.333) */
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-md: 1.0625rem;
+  --t-lg: clamp(1.1875rem, 1rem + 0.5vw, 1.375rem);
+  --t-h3: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+  --t-h2: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+  --t-h1: clamp(3.25rem, 1.8rem + 6vw, 8.5rem);
+}
+:root.acc-pirinc { --acc: var(--pirinc); }
+
+/* ── Basis ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--hh) + 8px); interpolate-size: allow-keywords; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--kalk);
+  color: var(--ink);
+  font: 400 var(--t-md) / 1.55 var(--s);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+p { margin: 0; text-wrap: pretty; }
+h1, h2, h3 { margin: 0; font-family: var(--d); font-weight: 400; line-height: 1.02; letter-spacing: -0.012em; text-wrap: balance; }
+h2 { font-size: var(--t-h2); }
+h3 { font-size: var(--t-h3); line-height: 1.08; }
+dl, dd { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--gul); color: var(--kalk); }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.on-gul :focus-visible, .on-gul:focus-visible { outline-color: var(--acc); }
+
+[hidden] { display: none !important; }
+.sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+.skip {
+  position: fixed; left: 12px; top: 12px; z-index: 100;
+  padding: 12px 18px; background: var(--kalk); color: var(--gul); font-weight: 600; text-decoration: none;
+  transform: translateY(-160%); transition: transform 0.2s var(--ease);
+}
+.skip:focus-visible { transform: none; }
+
+/* ── Layout ─────────────────────────────────────────────── */
+.wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.band { padding-block: var(--band); position: relative; }
+.on-gul { background: var(--gul); color: var(--kalk); }
+.on-gul-dk { background: var(--gul-dk); color: var(--kalk); }
+.on-kalk2 { background: var(--kalk2); }
+
+.lede { font-size: var(--t-lg); line-height: 1.5; max-width: 34em; }
+.muted { color: var(--muted-g); }
+.on-gul .muted, .on-gul-dk .muted { color: var(--muted-k); }
+.small { font-size: var(--t-sm); }
+
+/* Label: Satzschreibung, kein Versal-Etikett */
+.label { font-size: var(--t-sm); font-weight: 600; line-height: 1.3; }
+
+/* ── Knöpfe ─────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 14px 24px;
+  font: 600 var(--t-md) / 1.1 var(--s);
+  text-decoration: none; cursor: pointer;
+  border: 1px solid currentColor; background: transparent; color: inherit;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.16s var(--ease);
+}
+.btn:active { transform: scale(0.97); }
+.btn-acc { background: var(--acc); border-color: var(--acc); color: var(--gul-dk); }
+.btn-solid { background: var(--gul); border-color: var(--gul); color: var(--kalk); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--gul); border-color: var(--gul); color: var(--kalk); }
+  .on-gul .btn:hover, .on-gul-dk .btn:hover { background: var(--kalk); border-color: var(--kalk); color: var(--gul); }
+  .btn-acc:hover, .on-gul .btn-acc:hover { background: var(--kalk); border-color: var(--kalk); color: var(--gul); }
+  .btn-solid:hover { background: var(--gul-dk); border-color: var(--gul-dk); }
+}
+
+.link {
+  font-weight: 600; text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.3s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover { background-size: 0% 1px; background-position: right bottom; }
+}
+
+/* Unbestätigte Angaben: im Code per data-todo auffindbar, dezent sichtbar */
+[data-todo] { text-decoration: underline dashed 1px; text-underline-offset: 0.3em; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); }
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 10px; font: 600 var(--t-xs) / 1.2 var(--s);
+  border: 1px dashed currentColor;
+}
+
+/* ── Spitzbogen-Maske (aus dem Logo-Bogen) ───────────────── */
+.arch-shape { container-type: inline-size; }
+.arch-shape > .arch-fill {
+  position: absolute; inset: 0;
+  -webkit-mask: url('/arch-top.svg') top / 100% auto no-repeat, linear-gradient(#000 0 0) bottom / 100% calc(100% - 69cqw) no-repeat;
+  mask: url('/arch-top.svg') top / 100% auto no-repeat, linear-gradient(#000 0 0) bottom / 100% calc(100% - 69cqw) no-repeat;
+}
+
+/* ── Bewegung: Grundzustände nur mit JS und ohne reduzierte Bewegung ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ── Zustände, die das Skript setzt ───────────────────── */
+.hero.door-ready { height: 230svh; }
+.hero.door-ready .hero-stage { position: sticky; top: 0; }
+@media (max-width: 899px) { .hero.door-ready { height: 175svh; } }
+.an-viewport.is-pinned { overflow: visible; scroll-snap-type: none; }

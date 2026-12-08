@@ -1,0 +1,87 @@
+---
+import Photo from './Photo.astro';
+import bogen from '../data/bogen.json';
+import type { Content } from '../lib/i18n';
+interface Props { t: Content }
+const n = Astro.props.t.neubau;
+// Konstruktion des Spitzbogens im Maßstab des Logos (Breite 100, Kämpfer bei y=69.47, Sockel bei 148.88).
+// Zirkel: linker Bogen hat seinen Mittelpunkt rechts, rechter Bogen links (Spitzbogen aus zwei Kreisen).
+const W = 100, K = 69.47, B = 148.88;
+const r = (2500 + K * K) / 100; // Kreis durch Kämpferpunkt und Scheitel (50|0)
+const ml = { x: W - r, y: K }, mr = { x: r, y: K };
+---
+<section class="nb band on-gul" id="neubau" aria-labelledby="nb-h" data-blueprint>
+  <div class="wrap grid nb-in" data-blueprint-pin>
+    <div class="nb-text">
+      <h2 id="nb-h">{n.title}</h2>
+      <p class="lede muted">{n.text}</p>
+      <dl class="nb-facts">
+        {n.facts.map((f) => <div><dt>{f.label}</dt><dd data-todo="neubau">{f.value}</dd></div>)}
+      </dl>
+      <a class="btn btn-acc nb-cta" href="#spenden" data-purpose="neubau">{n.cta}</a>
+    </div>
+
+    <figure class="nb-plan" data-todo="visualisierung">
+      <svg viewBox="-60 -40 220 215" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="nb-grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" /></pattern>
+          <clipPath id="nb-clip"><path d={bogen.archNorm} /></clipPath>
+        </defs>
+        <rect class="bp-grid" x="-60" y="-40" width="220" height="215" fill="url(#nb-grid)" data-bp="grid" />
+        <line class="bp-thin" x1="-50" y1={B} x2="150" y2={B} data-bp="draw" />
+        <line class="bp-thin" x1="-50" y1={K} x2="150" y2={K} data-bp="draw" />
+        <circle class="bp-circle" cx={mr.x} cy={mr.y} r={r} data-bp="draw" />
+        <circle class="bp-circle" cx={ml.x} cy={ml.y} r={r} data-bp="draw" />
+        <g class="bp-center" data-bp="pop"><path d={`M${mr.x - 3} ${mr.y}h6M${mr.x} ${mr.y - 3}v6`} /><text x={mr.x + 3} y={mr.y + 9}>M₂</text></g>
+        <g class="bp-center" data-bp="pop"><path d={`M${ml.x - 3} ${ml.y}h6M${ml.x} ${ml.y - 3}v6`} /><text x={ml.x - 12} y={ml.y + 9}>M₁</text></g>
+        <line class="bp-thin bp-r" x1={mr.x} y1={mr.y} x2="50" y2="0" data-bp="draw" />
+        <text class="bp-label" x="72" y="30" data-bp="pop">r</text>
+        <g clip-path="url(#nb-clip)">
+          <rect class="bp-visual" x="0" y="0" width="100" height={B} data-bp="visual" />
+        </g>
+        <path class="bp-arch" d={bogen.archNorm} pathLength="1" data-bp="arch" />
+        <g class="bp-dim" data-bp="pop">
+          <path d={`M0 ${B + 14}H100M0 ${B + 9}v10M100 ${B + 9}v10`} />
+          <text x="50" y={B + 25} text-anchor="middle">b</text>
+        </g>
+      </svg>
+      <figcaption class="nb-cap" data-bp="cap">
+        <span>{n.visual.format}</span>
+        {n.visual.motiv}
+      </figcaption>
+    </figure>
+  </div>
+  <div class="wrap nb-photo">
+    <Photo shape="rect" ratio="16/9" format={n.photo.format} motiv={n.photo.motiv} light="morgen" />
+  </div>
+</section>
+
+<style>
+  .nb-in { align-items: center; row-gap: 48px; min-height: min(100svh - var(--hh), 900px); }
+  .nb-text { grid-column: 1 / span 5; display: grid; gap: 24px; justify-items: start; }
+  .nb-facts { width: 100%; border-top: 1px solid var(--line-k); }
+  .nb-facts div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line-k); }
+  .nb-facts dt { color: var(--muted-k); font-size: var(--t-sm); }
+  .nb-facts dd { font-family: var(--d); font-size: var(--t-lg); }
+  .nb-cta { margin-top: 8px; }
+
+  .nb-plan { grid-column: 7 / span 6; margin: 0; position: relative; }
+  .nb-plan svg { width: 100%; height: auto; overflow: visible; }
+  .bp-grid { stroke: none; }
+  #nb-grid path { fill: none; stroke: var(--kalk); stroke-opacity: 0.07; stroke-width: 0.25; }
+  .bp-thin { stroke: var(--kalk); stroke-opacity: 0.4; stroke-width: 0.3; fill: none; }
+  .bp-r { stroke-dasharray: 1.5 1.5; }
+  .bp-circle { fill: none; stroke: var(--kalk); stroke-opacity: 0.3; stroke-width: 0.3; }
+  .bp-center path, .bp-dim path { stroke: var(--kalk); stroke-width: 0.4; fill: none; }
+  .bp-center text, .bp-label, .bp-dim text { fill: var(--muted-k); font: 600 6px var(--s); }
+  .bp-arch { fill: none; stroke: var(--kalk); stroke-width: 1.2; stroke-linejoin: round; }
+  .bp-visual { fill: var(--gul-dk); }
+  .nb-cap { position: absolute; left: 50%; top: 58%; translate: -50% 0; width: min(46%, 240px); text-align: center; font-size: var(--t-xs); color: var(--muted-k); line-height: 1.45; }
+  .nb-cap span { display: block; color: var(--kalk); font-weight: 600; margin-bottom: 4px; }
+  .nb-photo { margin-top: clamp(56px, 7vw, 110px); }
+
+  @media (max-width: 960px) {
+    .nb-text, .nb-plan { grid-column: 1 / -1; }
+    .nb-in { min-height: 0; }
+  }
+</style>

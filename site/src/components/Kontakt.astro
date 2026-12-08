@@ -1,0 +1,49 @@
+---
+import Photo from './Photo.astro';
+import type { Content } from '../lib/i18n';
+import { MAPS, SITE, isTodo } from '../config';
+interface Props { t: Content }
+const k = Astro.props.t.kontakt;
+---
+<section class="ko band on-kalk2" id="kontakt" aria-labelledby="ko-h">
+  <div class="wrap grid ko-in">
+    <div class="ko-main">
+      <h2 id="ko-h">{k.title}</h2>
+      <address class="ko-addr">{SITE.strasse}<br />{SITE.plz} {SITE.ort}</address>
+      <div class="ko-maps">
+        <a class="btn btn-solid" href={MAPS.google} rel="noopener">{k.google}</a>
+        <a class="btn" href={MAPS.apple} rel="noopener">{k.apple}</a>
+      </div>
+      <p class="small muted">{k.mapNote}</p>
+      <dl class="ko-facts">
+        <div>
+          <dt>{k.reach}</dt>
+          <dd><a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+          <dd>{isTodo(SITE.telefon) ? <span data-todo="telefon">{k.phoneTodo}</span> : <a class="link" href={`tel:${SITE.telefon.replace(/\s/g, '')}`}>{SITE.telefon}</a>}</dd>
+        </div>
+        <div><dt>{k.open}</dt><dd>{k.openText}</dd></div>
+        <div><dt>{k.groups}</dt><dd>{k.groupsText}</dd></div>
+      </dl>
+    </div>
+    <div class="ko-photo">
+      <Photo shape="arch" ratio="4/5" tone="gul" light="abend" format={k.photo.format} motiv={k.photo.motiv} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .ko-in { align-items: end; row-gap: 48px; }
+  .ko-main { grid-column: 1 / span 7; display: grid; gap: 24px; justify-items: start; }
+  .ko-addr { font: 400 clamp(2rem, 1.2rem + 2.6vw, 3.8rem) / 1.05 var(--d); font-style: normal; color: var(--gul); }
+  .ko-maps { display: flex; flex-wrap: wrap; gap: 12px; }
+  .ko-facts { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid var(--gul); padding-top: 18px; margin-top: 12px; }
+  .ko-facts dt { font-weight: 600; margin-bottom: 6px; }
+  .ko-facts dd { color: var(--muted-g); font-size: var(--t-sm); }
+  .ko-facts dd + dd { margin-top: 4px; }
+  .ko-photo { grid-column: 9 / span 4; }
+  @media (max-width: 960px) {
+    .ko-main { grid-column: 1 / -1; }
+    .ko-photo { grid-column: 1 / -1; width: min(100%, 420px); }
+    .ko-facts { grid-template-columns: 1fr; }
+  }
+</style>

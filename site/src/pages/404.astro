@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Rose from '../components/Rose.astro';
+import { texte } from '../lib/i18n';
+const de = texte.de.notFound, tr = texte.tr.notFound;
+---
+<Base lang="de" title="Seite nicht gefunden · Gül Camii" description={de.text} path="/404/" bodyClass="nf-body">
+  <main class="nf on-gul">
+    <div class="nf-in wrap">
+      <Rose class="nf-rose" />
+      <div class="nf-text">
+        <h1>{de.title}</h1>
+        <p class="lede muted">{de.text}</p>
+        <a class="btn btn-acc" href="/">{de.back}</a>
+      </div>
+      <div class="nf-text" lang="tr">
+        <p class="nf-tr">{tr.title}</p>
+        <p class="lede muted">{tr.text}</p>
+        <a class="btn" href="/tr/">{tr.back}</a>
+      </div>
+    </div>
+  </main>
+</Base>
+<style>
+  .nf { min-height: 100svh; display: grid; align-items: center; padding-block: 64px; }
+  .nf-in { display: grid; grid-template-columns: minmax(140px, 260px) 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: end; }
+  .nf :global(.nf-rose) { width: 100%; }
+  .nf-text { display: grid; gap: 18px; justify-items: start; }
+  .nf h1, .nf-tr { font: 400 clamp(2rem, 1.2rem + 2.4vw, 3.4rem) / 1.05 var(--d); }
+  @media (max-width: 860px) { .nf-in { grid-template-columns: 1fr; } .nf :global(.nf-rose) { width: 140px; } }
+</style>

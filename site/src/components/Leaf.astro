@@ -1,0 +1,6 @@
+---
+import pfade from '../data/pfade.json';
+interface Props { class?: string }
+---
+<svg class:list={['leaf-g', Astro.props.class]} viewBox="-20 -48 40 50" aria-hidden="true" focusable="false"><path d={pfade.leaf} /></svg>
+<style>.leaf-g { width: 0.42em; height: auto; fill: currentColor; display: inline-block; }</style>

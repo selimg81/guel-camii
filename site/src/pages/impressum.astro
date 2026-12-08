@@ -1,0 +1,18 @@
+---
+/* ENTWURF: vor der Veröffentlichung mit dem aktuellen Registerauszug abgleichen und rechtlich prüfen. */
+import Legal from '../layouts/Legal.astro';
+import { SITE, isTodo } from '../config';
+---
+<Legal title="Impressum" path="/impressum/">
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p>{SITE.verein}<br />{SITE.strasse}<br />{SITE.plz} {SITE.ort}</p>
+  <h2>Vertreten durch den Vorstand</h2>
+  <p data-todo="vorstand">Namen folgen</p>
+  <h2>Registereintrag</h2>
+  <p>Vereinsregister: {SITE.register}</p>
+  <h2>Kontakt</h2>
+  <p>E-Mail: <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+    {isTodo(SITE.telefon) ? <span data-todo="telefon">Telefon folgt</span> : <>Telefon: {SITE.telefon}</>}</p>
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <p data-todo="verantwortlich">Name und Anschrift folgen</p>
+</Legal>

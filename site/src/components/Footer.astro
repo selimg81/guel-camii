@@ -1,0 +1,64 @@
+---
+import Wordmark from './Wordmark.astro';
+import type { Content, Lang } from '../lib/i18n';
+import { homePath } from '../lib/i18n';
+import { SITE, SPENDEN } from '../config';
+interface Props { t: Content; lang: Lang; home?: boolean }
+const { t, lang, home = true } = Astro.props;
+const f = t.footer;
+const base = home ? '' : homePath(lang);
+const year = new Date().getFullYear();
+---
+<footer class="ft on-gul">
+  <div class="wrap grid ft-cols">
+    <div class="ft-addr">
+      <p class="ft-name">Gül Camii</p>
+      <p class="muted">{SITE.strasse}<br />{SITE.plz} {SITE.ort}</p>
+      <p><a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </div>
+    <nav class="ft-nav" aria-label={f.pages}>
+      <p class="ft-h">{f.pages}</p>
+      <ul>{f.links.map((l) => <li><a href={`${base}#${l.id}`}>{l.label}</a></li>)}</ul>
+    </nav>
+    <div class="ft-legal">
+      <p class="ft-h">{f.legal}</p>
+      <ul>
+        <li><a href="/impressum/" hreflang="de">{f.impressum}</a></li>
+        <li><a href="/datenschutz/" hreflang="de">{f.datenschutz}</a></li>
+      </ul>
+      {f.legalNote && <p class="small muted">{f.legalNote}</p>}
+    </div>
+    <div class="ft-acc">
+      <p class="ft-h">{f.account}</p>
+      <p class="muted" data-todo={SPENDEN.ibanBestaetigt ? undefined : 'iban'}>{SPENDEN.iban}</p>
+    </div>
+  </div>
+  <div class="wrap ft-mark">
+    <Wordmark class="ft-word" label="Gül" />
+  </div>
+  <div class="wrap ft-base">
+    <p>© {year} {SITE.verein}</p>
+    <a class="link" href="#top">{f.top}</a>
+  </div>
+</footer>
+
+<style>
+  .ft { padding-top: clamp(72px, 9vw, 130px); overflow: hidden; }
+  .ft-cols { row-gap: 36px; }
+  .ft-addr { grid-column: 1 / span 4; display: grid; gap: 12px; align-content: start; }
+  .ft-name { font: 400 var(--t-h3) / 1 var(--d); }
+  .ft-nav { grid-column: 6 / span 2; }
+  .ft-legal { grid-column: 8 / span 2; }
+  .ft-acc { grid-column: 10 / span 3; }
+  .ft-h { font-size: var(--t-sm); color: var(--muted-k); margin-bottom: 12px; }
+  .ft ul a { display: inline-block; padding: 4px 0; text-decoration: none; }
+  @media (hover: hover) and (pointer: fine) { .ft ul a:hover { text-decoration: underline; } }
+  .ft-mark { margin-top: clamp(64px, 9vw, 140px); }
+  :global(.ft-word) { width: 100%; color: var(--kalk); }
+  .ft-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; margin-top: clamp(20px, 3vw, 40px); border-top: 1px solid var(--line-k); font-size: var(--t-xs); color: var(--muted-k); }
+  @media (max-width: 860px) {
+    .ft-addr { grid-column: 1 / -1; }
+    .ft-nav, .ft-legal { grid-column: span 6; }
+    .ft-acc { grid-column: 1 / -1; }
+  }
+</style>
