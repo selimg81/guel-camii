@@ -282,7 +282,7 @@
     "amountLabel": "Betrag",
     "ownLabel": "Eigener Betrag in Euro",
     "payBtn": "{n} € mit PayPal spenden",
-    "payPending": "PayPal-Konto wird noch bestätigt",
+    "payPending": "PayPal-Link folgt",
     "fee": "PayPal behält eine Gebühr ein. Per Überweisung kommt Ihre Spende vollständig an.",
     "transfer": "Überweisung",
     "holder": "Kontoinhaber",

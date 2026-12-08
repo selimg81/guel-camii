@@ -3,7 +3,7 @@
   "meta": {
     "title": "Gül Camii · Bad Segeberg’deki camimiz",
     "description": "Gül Camii, Bad Segeberg DİTİB cemaatinin camisidir. Namaz vakitleri, cuma namazı, faaliyetler, etkinlikler, yeni cami ve bağış. Misafirlerimizi her zaman bekleriz.",
-    "ogAlt": "Gül Camii Bad Segeberg, kapıda gül"
+    "ogAlt": "Gül Camii Bad Segeberg, kemerin içinde gül"
   },
   "ui": {
     "skip": "İçeriğe geç",
@@ -14,28 +14,75 @@
     "donate": "Bağış",
     "donateNow": "Bağış yap",
     "scroll": "Kapıdan girin",
-    "home": "Ana sayfaya",
+    "home": "Ana sayfaya dön",
     "todo": "eklenecek"
   },
   "nav": [
-    { "id": "zeiten", "short": "Vakitler", "long": "Namaz vakitleri" },
-    { "id": "cuma", "short": "Cuma", "long": "Cuma namazı" },
-    { "id": "angebote", "short": "Faaliyetler", "long": "Faaliyetler" },
-    { "id": "termine", "short": "Etkinlikler", "long": "Etkinlikler" },
-    { "id": "neubau", "short": "Yeni cami", "long": "Yeni cami" },
-    { "id": "spenden", "short": "Bağış", "long": "Bağış", "menuOnly": true },
-    { "id": "ueber", "short": "Hakkımızda", "long": "Hakkımızda" },
-    { "id": "besuch", "short": "Ziyaret", "long": "Ziyaret", "menuOnly": true },
-    { "id": "kontakt", "short": "İletişim", "long": "İletişim" }
+    {
+      "id": "zeiten",
+      "short": "Vakitler",
+      "long": "Namaz vakitleri"
+    },
+    {
+      "id": "cuma",
+      "short": "Cuma",
+      "long": "Cuma namazı"
+    },
+    {
+      "id": "angebote",
+      "short": "Faaliyetler",
+      "long": "Faaliyetler"
+    },
+    {
+      "id": "termine",
+      "short": "Etkinlikler",
+      "long": "Etkinlikler"
+    },
+    {
+      "id": "neubau",
+      "short": "Yeni cami",
+      "long": "Yeni cami"
+    },
+    {
+      "id": "spenden",
+      "short": "Bağış",
+      "long": "Bağış",
+      "menuOnly": true
+    },
+    {
+      "id": "ueber",
+      "short": "Hakkımızda",
+      "long": "Hakkımızda"
+    },
+    {
+      "id": "besuch",
+      "short": "Ziyaret",
+      "long": "Ziyaret",
+      "menuOnly": true
+    },
+    {
+      "id": "kontakt",
+      "short": "İletişim",
+      "long": "İletişim"
+    }
   ],
   "hero": {
     "slogan": "Bad Segeberg’deki camimiz.",
     "lede": "Burada günde beş vakit namaz kılınır. Birlikte öğrenir, bayramlarımızı beraber kutlarız. Misafirlerimizi her zaman bekleriz.",
     "visit": "Ziyaret bilgileri",
-    "photo": { "format": "Fotoğraf gelecek, dikey 4:5", "motiv": "Sabah ışığında boş namaz salonu, halıdaki saf çizgileri ters ışıkta." },
+    "photo": {
+      "format": "Fotoğraf gelecek, dikey 4:5",
+      "motiv": "Sabah ışığında boş namaz salonu, halıdaki saf çizgileri ters ışıkta."
+    },
     "photos": [
-      { "format": "Fotoğraf gelecek, dikey 4:5", "motiv": "Halının üzerinde tespihli eller, yandan ışık." },
-      { "format": "Fotoğraf gelecek, dikey 4:5", "motiv": "Mihrap, kemer detayı, yan ışıkta." }
+      {
+        "format": "Fotoğraf gelecek, dikey 4:5",
+        "motiv": "Halının üzerinde tespihli eller, yandan ışık."
+      },
+      {
+        "format": "Fotoğraf gelecek, dikey 4:5",
+        "motiv": "Mihrap, kemer detayı, yan ışıkta."
+      }
     ]
   },
   "zeiten": {
@@ -51,12 +98,30 @@
     "note": "Bu vakitler örnektir. Gerçek vakitler cemaatimizin namaz takviminden alınacak.",
     "noData": "Bugün için henüz vakit bilgisi yok.",
     "names": [
-      { "tr": "İmsak", "de": "" },
-      { "tr": "Güneş", "de": "" },
-      { "tr": "Öğle", "de": "" },
-      { "tr": "İkindi", "de": "" },
-      { "tr": "Akşam", "de": "" },
-      { "tr": "Yatsı", "de": "" }
+      {
+        "tr": "İmsak",
+        "de": ""
+      },
+      {
+        "tr": "Güneş",
+        "de": ""
+      },
+      {
+        "tr": "Öğle",
+        "de": ""
+      },
+      {
+        "tr": "İkindi",
+        "de": ""
+      },
+      {
+        "tr": "Akşam",
+        "de": ""
+      },
+      {
+        "tr": "Yatsı",
+        "de": ""
+      }
     ]
   },
   "cuma": {
@@ -65,12 +130,32 @@
     "text": "Cuma günü bütün cemaat bir araya gelir. Namazdan önce imam hutbe okur. Cami dolar, biraz erken gelmenizi tavsiye ederiz.",
     "marquee": "Hayırlı cumalar",
     "facts": [
-      { "label": "Hutbe", "value": "Saat eklenecek", "todo": true },
-      { "label": "Dil", "value": "eklenecek", "todo": true },
-      { "label": "Otopark", "value": "Bilgi eklenecek", "todo": true }
+      {
+        "label": "Hutbe",
+        "value": "Saat eklenecek",
+        "todo": true
+      },
+      {
+        "label": "Dil",
+        "value": "eklenecek",
+        "todo": true
+      },
+      {
+        "label": "Otopark",
+        "value": "Bilgi eklenecek",
+        "todo": true
+      }
     ],
-    "card": { "kicker": "Bu hafta · Cuma", "title": "Hayırlı cumalar", "hutbe": "Hutbe saati", "hutbeValue": "eklenecek" },
-    "photo": { "format": "Fotoğraf gelecek, panorama 21:8", "motiv": "Girişteki ayakkabılık, cuma günü dopdolu. Sadece ayakkabılar, kimse görünmüyor." }
+    "card": {
+      "kicker": "Bu hafta · Cuma",
+      "title": "Hayırlı cumalar",
+      "hutbe": "Hutbe saati",
+      "hutbeValue": "eklenecek"
+    },
+    "photo": {
+      "format": "Fotoğraf gelecek, panorama 21:8",
+      "motiv": "Girişteki ayakkabılık, cuma günü dopdolu. Sadece ayakkabılar, kimse görünmüyor."
+    }
   },
   "angebote": {
     "kicker": "Faaliyetler",
@@ -78,24 +163,75 @@
     "lede": "Cami yalnızca namaz kılınan bir yer değil. Cemaatimizin gündelik hayatı burada.",
     "todoNote": "Faaliyetleri ve saatlerini yönetim kurulu ekleyecek.",
     "items": [
-      { "title": "Namaz", "text": "Günde beş vakit cemaatle, cuma günü hutbeyle.", "meta": "Her gün" },
-      { "title": "Kur’an kursu", "text": "Çocuklar Kur’an okumayı, sure ezberlemeyi ve dinin temel bilgilerini öğrenir.", "meta": "Günler eklenecek", "todo": true },
-      { "title": "Kadınlar", "text": "Kadın kolumuzun sohbetleri, buluşmaları ve projeleri.", "meta": "Günler eklenecek", "todo": true },
-      { "title": "Gençlik", "text": "Spor, geziler, din ve gündelik hayat üzerine sohbet akşamları.", "meta": "Günler eklenecek", "todo": true },
-      { "title": "Rehberlik", "text": "Cenaze, nikâh ve dinî sorularınızda imamımız yanınızda.", "meta": "Randevuyla" }
+      {
+        "title": "Namaz",
+        "text": "Günde beş vakit cemaatle, cuma günü hutbeyle.",
+        "meta": "Her gün"
+      },
+      {
+        "title": "Kur’an kursu",
+        "text": "Çocuklar Kur’an okumayı, sure ezberlemeyi ve dinin temel bilgilerini öğrenir.",
+        "meta": "Günler eklenecek",
+        "todo": true
+      },
+      {
+        "title": "Kadınlar",
+        "text": "Kadın kolumuzun sohbetleri, buluşmaları ve projeleri.",
+        "meta": "Günler eklenecek",
+        "todo": true
+      },
+      {
+        "title": "Gençlik",
+        "text": "Spor, geziler, din ve gündelik hayat üzerine sohbet akşamları.",
+        "meta": "Günler eklenecek",
+        "todo": true
+      },
+      {
+        "title": "Rehberlik",
+        "text": "Cenaze, nikâh ve dinî sorularınızda imamımız yanınızda.",
+        "meta": "Randevuyla"
+      }
     ],
-    "photo": { "format": "Fotoğraf gelecek, dikey 4:5", "motiv": "Rahlede açık Kur’an ve çocuk elleri. Yüzler görünmüyor." }
+    "photo": {
+      "format": "Fotoğraf gelecek, dikey 4:5",
+      "motiv": "Rahlede açık Kur’an ve çocuk elleri. Yüzler görünmüyor."
+    }
   },
   "termine": {
     "kicker": "Etkinlikler",
     "title": "Yıl boyunca etkinlikler",
     "lede": "Dinî gün ve geceler ile kendi etkinliklerimiz. Kesin tarihleri belli olunca burada paylaşacağız.",
     "items": [
-      { "date": "Tarih eklenecek", "todo": true, "title": "Kermes", "text": "Gözleme, lahmacun, baklava ve çayla hayır çarşımız. Herkes davetli, geliri cemaatimize.", "photo": { "format": "Fotoğraf gelecek, yatay 3:2", "motiv": "Sacda gözleme, eller ve hamur, ters ışıkta buhar." } },
-      { "date": "Ramazan", "title": "İftar", "text": "Orucumuzu akşam birlikte açarız. Komşularımız da davetli." },
-      { "date": "Bayram", "title": "Bayram namazı", "text": "Ramazan ve Kurban Bayramı sabahı birlikte namaz kılar, sonra bayramlaşırız." },
-      { "date": "Yılda 5 kez", "title": "Kandil geceleri", "text": "Beş mübarek gecede dua, Kur’an tilaveti ve kandil simidi." },
-      { "date": "3 Ekim", "title": "Açık Cami Günü", "text": "Almanya genelinde camiler kapılarını açar. Rehberli gezi, sohbet, çay." }
+      {
+        "date": "Tarih eklenecek",
+        "todo": true,
+        "title": "Kermes",
+        "text": "Gözleme, lahmacun, baklava ve çayla hayır çarşımız. Herkes davetli, geliri cemaatimize.",
+        "photo": {
+          "format": "Fotoğraf gelecek, yatay 3:2",
+          "motiv": "Sacda gözleme, eller ve hamur, ters ışıkta buhar."
+        }
+      },
+      {
+        "date": "Ramazan",
+        "title": "İftar",
+        "text": "Orucumuzu akşam birlikte açarız. Komşularımız da davetli."
+      },
+      {
+        "date": "Bayram",
+        "title": "Bayram namazı",
+        "text": "Ramazan ve Kurban Bayramı sabahı birlikte namaz kılar, sonra bayramlaşırız."
+      },
+      {
+        "date": "Yılda 5 kez",
+        "title": "Kandil geceleri",
+        "text": "Beş mübarek gecede dua, Kur’an tilaveti ve kandil simidi."
+      },
+      {
+        "date": "3 Ekim",
+        "title": "Açık Cami Günü",
+        "text": "Almanya genelinde camiler kapılarını açar. Rehberli gezi, sohbet, çay."
+      }
     ],
     "insta": "Güncel duyurular önce Instagram’da:",
     "instaTodo": "hesap yakında"
@@ -105,12 +241,26 @@
     "title": "Yeni camimizi inşa ediyoruz.",
     "text": "Cemaatimiz büyüdü. Yeni camide cuma namazı, dersler ve bayramlar için daha fazla yer olacak. Her bağış onu bir adım daha yaklaştırıyor.",
     "facts": [
-      { "label": "Arsa", "value": "eklenecek", "todo": true },
-      { "label": "İnşaat başlangıcı", "value": "eklenecek", "todo": true }
+      {
+        "label": "Arsa",
+        "value": "eklenecek",
+        "todo": true
+      },
+      {
+        "label": "İnşaat başlangıcı",
+        "value": "eklenecek",
+        "todo": true
+      }
     ],
     "cta": "Yeni cami için bağış yap",
-    "visual": { "format": "Görünüm gelecek", "motiv": "Derneğin onayıyla buraya yeni caminin çizimi ya da görselleştirmesi gelecek." },
-    "photo": { "format": "Fotoğraf gelecek, yatay 16:9", "motiv": "Sabah sisinde inşaat tabelalı arsa." }
+    "visual": {
+      "format": "Görünüm gelecek",
+      "motiv": "Derneğin onayıyla buraya yeni caminin çizimi ya da görselleştirmesi gelecek."
+    },
+    "photo": {
+      "format": "Fotoğraf gelecek, yatay 16:9",
+      "motiv": "Sabah sisinde inşaat tabelalı arsa."
+    }
   },
   "spenden": {
     "kicker": "Bağış",
@@ -118,13 +268,21 @@
     "lede": "Cemaatimiz bağışlarla ayakta duruyor. PayPal ya da havale ile bağış yapabilirsiniz.",
     "purposeLabel": "Ne için",
     "purposes": [
-      { "id": "neubau", "label": "Yeni cami", "ref": "Spende Neubau" },
-      { "id": "gemeinde", "label": "Cemaat", "ref": "Spende Gemeinde" }
+      {
+        "id": "neubau",
+        "label": "Yeni cami",
+        "ref": "Spende Neubau"
+      },
+      {
+        "id": "gemeinde",
+        "label": "Cemaat",
+        "ref": "Spende Gemeinde"
+      }
     ],
     "amountLabel": "Miktar",
     "ownLabel": "Başka miktar, avro",
     "payBtn": "PayPal ile {n} € bağış yap",
-    "payPending": "PayPal hesabı henüz teyit edilmedi",
+    "payPending": "PayPal bağlantısı yakında eklenecek",
     "fee": "PayPal işlem ücreti keser. Havale ile bağışınızın tamamı ulaşır.",
     "transfer": "Havale",
     "holder": "Hesap sahibi",
@@ -141,19 +299,37 @@
     "statement": "Gül Camii, DITIB-Türkisch Islamische Gemeinde zu Bad Segeberg derneğinin camisidir.",
     "text": "Burada yıllardır Bad Segeberg’de yaşayanlarla yeni gelenler yan yana namaz kılar. Bizi tanımak isteyen herkese kapımız açık.",
     "facts": [
-      { "label": "Dernek kuruluşu", "value": "1995" },
-      { "label": "Bağlı olduğu birlik", "value": "DITIB Nord" }
+      {
+        "label": "Dernek kuruluşu",
+        "value": "1995"
+      },
+      {
+        "label": "Bağlı olduğu birlik",
+        "value": "DITIB Nord"
+      }
     ],
-    "photo": { "format": "Fotoğraf gelecek, yatay 3:2", "motiv": "Gün ışığında caminin dışı, cephe ve giriş." }
+    "photo": {
+      "format": "Fotoğraf gelecek, yatay 3:2",
+      "motiv": "Gün ışığında caminin dışı, cephe ve giriş."
+    }
   },
   "warum": {
     "kicker": "Neden Gül?",
     "title": "Gül, sevginin çiçeği.",
     "intro": "Geleneğimizde gül, Peygamber Efendimizi (s.a.s.) ve ona duyulan sevgiyi simgeler.",
     "steps": [
-      { "title": "Kapımız açık.", "text": "İşaretimiz, cami kapılarından ve mihraplardan tanıdığımız sivri kemer. Cemaate ve komşularımıza açık bir evi anlatır." },
-      { "title": "İçinde bir gül büyüyor.", "text": "Sapı, yaprağı ve ince bir çizgisiyle. Büyüyen bir cemaat gibi." },
-      { "title": "İsmimizde de açıyor.", "text": "Ü’nün noktaları iki gül yaprağı." }
+      {
+        "title": "Kapımız açık.",
+        "text": "İşaretimiz, cami kapılarından ve mihraplardan tanıdığımız sivri kemer. Cemaate ve komşularımıza açık bir evi anlatır."
+      },
+      {
+        "title": "İçinde bir gül büyüyor.",
+        "text": "Sapı, yaprağı ve ince bir çizgisiyle. Büyüyen bir cemaat gibi."
+      },
+      {
+        "title": "İsmimizde de açıyor.",
+        "text": "Ü’nün noktaları iki gül yaprağı."
+      }
     ]
   },
   "besuch": {
@@ -161,13 +337,31 @@
     "title": "Ziyaret",
     "lede": "Camimizi tanımak mı istiyorsunuz? Buyurun. Sık sorulan soruların cevapları burada.",
     "faq": [
-      { "q": "Müslüman olmayanlar da camiyi ziyaret edebilir mi?", "a": "Elbette. En uygun zaman namaz vakitlerinin dışıdır. Önceden haber verirseniz size zaman ayıracak birini ayarlarız." },
-      { "q": "Ne giymeliyim?", "a": "Omuzları ve dizleri örten kıyafetler. Hanımlardan namaz salonunda başlarını örtmelerini rica ediyoruz, gerekirse başörtüsü veriyoruz." },
-      { "q": "Ayakkabılarımı çıkarmam gerekiyor mu?", "a": "Evet, namaz salonuna girmeden önce. Girişte ayakkabılıklar var." },
-      { "q": "Fotoğraf çekebilir miyim?", "a": "Mekânı çekebilirsiniz. Lütfen namaz kılanları çekmeyin, diğer kişileri de ancak izinleriyle." },
-      { "q": "Okul sınıfı veya grup ziyareti nasıl ayarlanır?", "a": "İstediğiniz tarihi ve kişi sayısını e-postayla bize yazın. Size uygun bir tarihle dönüş yaparız." }
+      {
+        "q": "Müslüman olmayanlar da camiyi ziyaret edebilir mi?",
+        "a": "Elbette. En uygun zaman namaz vakitlerinin dışıdır. Önceden haber verirseniz size zaman ayıracak birini ayarlarız."
+      },
+      {
+        "q": "Ne giymeliyim?",
+        "a": "Omuzları ve dizleri örten kıyafetler. Hanımlardan namaz salonunda başlarını örtmelerini rica ediyoruz, gerekirse başörtüsü veriyoruz."
+      },
+      {
+        "q": "Ayakkabılarımı çıkarmam gerekiyor mu?",
+        "a": "Evet, namaz salonuna girmeden önce. Girişte ayakkabılıklar var."
+      },
+      {
+        "q": "Fotoğraf çekebilir miyim?",
+        "a": "Mekânı çekebilirsiniz. Lütfen namaz kılanları çekmeyin, diğer kişileri de ancak izinleriyle."
+      },
+      {
+        "q": "Okul sınıfı veya grup ziyareti nasıl ayarlanır?",
+        "a": "İstediğiniz tarihi ve kişi sayısını e-postayla bize yazın. Size uygun bir tarihle dönüş yaparız."
+      }
     ],
-    "photo": { "format": "Fotoğraf gelecek, dikey 4:5", "motiv": "Namaz salonunda halı, üzerine bir ışık şeridi düşüyor." }
+    "photo": {
+      "format": "Fotoğraf gelecek, dikey 4:5",
+      "motiv": "Namaz salonunda halı, üzerine bir ışık şeridi düşüyor."
+    }
   },
   "kontakt": {
     "kicker": "İletişim",
@@ -182,27 +376,45 @@
     "openText": "Namaz vakitlerinde. Diğer saatlerde randevuyla.",
     "groups": "Gruplar ve okul sınıfları",
     "groupsText": "İstediğiniz tarih ve kişi sayısıyla bize yazın, camimizi birlikte gezelim.",
-    "photo": { "format": "Fotoğraf gelecek, dikey 4:5", "motiv": "Mavi saatte giriş kapısı, sıcak ışık." }
+    "photo": {
+      "format": "Fotoğraf gelecek, dikey 4:5",
+      "motiv": "Mavi saatte giriş kapısı, sıcak ışık."
+    }
   },
   "footer": {
     "pages": "Sayfalar",
     "links": [
-      { "id": "zeiten", "label": "Namaz vakitleri" },
-      { "id": "cuma", "label": "Cuma namazı" },
-      { "id": "termine", "label": "Etkinlikler" },
-      { "id": "spenden", "label": "Bağış" },
-      { "id": "besuch", "label": "Ziyaret" }
+      {
+        "id": "zeiten",
+        "label": "Namaz vakitleri"
+      },
+      {
+        "id": "cuma",
+        "label": "Cuma namazı"
+      },
+      {
+        "id": "termine",
+        "label": "Etkinlikler"
+      },
+      {
+        "id": "spenden",
+        "label": "Bağış"
+      },
+      {
+        "id": "besuch",
+        "label": "Ziyaret"
+      }
     ],
     "legal": "Yasal",
     "impressum": "Künye",
     "datenschutz": "Gizlilik",
     "legalNote": "Yasal metinler Almancadır.",
     "account": "Bağış hesabı",
-    "top": "Yukarı"
+    "top": "Başa dön"
   },
   "notFound": {
     "title": "Bu sayfa bulunamadı.",
     "text": "Adres değişmiş olabilir. Ana sayfadan her şeye ulaşabilirsiniz.",
-    "back": "Ana sayfaya"
+    "back": "Ana sayfaya dön"
   }
 }
