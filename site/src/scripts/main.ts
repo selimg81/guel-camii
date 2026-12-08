@@ -327,7 +327,7 @@ function arcIntro(s: { nowMin: number; m: number[] }) {
   gsap.set(items, { autoAlpha: 0, y: 18 });
   const p = { t: 0 };
   const tl = gsap.timeline({ paused: true });
-  tl.to(day, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' })
+  tl.to(day, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut', onComplete: () => gsap.set(day, { clearProps: 'strokeDasharray,strokeDashoffset' }) })
     .to(marks, { autoAlpha: 1, y: 0, duration: 0.5, stagger: { each: 0.07 }, ease: 'expo.out' }, 0.35)
     .to(items, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.05, ease: 'expo.out' }, 0.2)
     .set(now.firstElementChild, { autoAlpha: 1 }, 0.6)
