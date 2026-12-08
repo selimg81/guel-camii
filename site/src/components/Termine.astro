@@ -1,64 +1,29 @@
 ---
-import Photo from './Photo.astro';
+import Ph from './Ph.astro';
+import Edge from './Edge.astro';
 import type { Content } from '../lib/i18n';
 import { SITE, isTodo } from '../config';
-interface Props { t: Content }
-const tm = Astro.props.t.termine;
-const kermes = tm.items[0].photo!;
+const te = (Astro.props as { t: Content }).t.termine;
+const [kermes, ...rest] = te.items;
+const insta = isTodo(SITE.instagram) ? null : SITE.instagram;
 ---
-<section class="tm band on-kalk2" id="termine" aria-labelledby="tm-h">
-  <div class="wrap grid tm-head">
-    <h2 id="tm-h">{tm.title}</h2>
-    <p class="lede tm-lede">{tm.lede}</p>
-    <div class="tm-photo"><Photo shape="rect" ratio="3/2" tone="gul" light="gegen" format={kermes.format} motiv={kermes.motiv} /></div>
+<section class="band eg" id="termine" aria-labelledby="te-h">
+  <Edge />
+  <div class="wrap grid">
+    <div class="te-head"><h2 class="h2 rise" id="te-h">{te.title}</h2><p>{te.lede}</p></div>
+    <div class="kermes">
+      {kermes.photo && <Ph class="kermes-photo" reveal format={kermes.photo.format} motiv={kermes.photo.motiv} />}
+      <div class="k-text">
+        <div class="k-when" data-todo={kermes.todo ? 'kermes' : undefined}>{kermes.date}</div>
+        <h3 lang="tr">{kermes.title}</h3>
+        <p>{kermes.text}</p>
+      </div>
+    </div>
+    <ol class="alm">
+      {rest.map((i) => (
+        <li class="draw"><span class="w">{i.date}</span><h3 class="h3">{i.title}</h3><p>{i.text}</p></li>
+      ))}
+    </ol>
+    <p class="insta">{te.insta} {insta ? <a href={insta} rel="noopener">Instagram</a> : <span data-todo="instagram">{te.instaTodo}</span>}</p>
   </div>
-  <ol class="wrap tm-list">
-    {tm.items.map((it) => (
-      <li class="tm-row">
-        <span class="tm-fill" aria-hidden="true"></span>
-        <p class="tm-date" data-todo={it.todo ? 'termine' : undefined}>{it.date}</p>
-        <h3 class="tm-title">{it.title}</h3>
-        <p class="tm-text">{it.text}</p>
-      </li>
-    ))}
-  </ol>
-  <p class="wrap tm-insta">
-    {tm.insta}{' '}
-    {isTodo(SITE.instagram)
-      ? <span data-todo="instagram">{tm.instaTodo}</span>
-      : <a class="link" href={`https://www.instagram.com/${SITE.instagram}/`} rel="noopener">@{SITE.instagram}</a>}
-  </p>
 </section>
-
-<style>
-  .tm-head { align-items: end; row-gap: 28px; }
-  .tm-head h2 { grid-column: 1 / span 6; }
-  .tm-lede { grid-column: 1 / span 6; align-self: start; }
-  .tm-photo { grid-column: 8 / span 5; grid-row: 1 / span 2; }
-
-  .tm-list { margin-top: clamp(48px, 6vw, 96px); }
-  .tm-row {
-    position: relative; isolation: isolate;
-    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline;
-    padding-block: clamp(20px, 2.4vw, 34px);
-    border-top: 1px solid var(--gul);
-    transition: color 0.35s var(--ease);
-  }
-  .tm-row:last-child { border-bottom: 1px solid var(--gul); }
-  .tm-fill { position: absolute; inset: 0 calc(-1 * var(--pad)); z-index: -1; background: var(--gul); clip-path: inset(100% 0 0 0); transition: clip-path 0.45s var(--ease); }
-  .tm-date { grid-column: 1 / span 2; font-size: var(--t-sm); font-weight: 600; }
-  .tm-title { grid-column: 3 / span 5; font-size: clamp(2rem, 1.2rem + 2.4vw, 3.6rem); line-height: 1; }
-  .tm-text { grid-column: 8 / span 5; color: var(--muted-g); transition: color 0.35s var(--ease); max-width: 40ch; }
-  @media (hover: hover) and (pointer: fine) {
-    .tm-row:hover { color: var(--kalk); }
-    .tm-row:hover .tm-text { color: var(--muted-k); }
-    .tm-row:hover .tm-fill { clip-path: inset(0 0 0 0); }
-  }
-  .tm-insta { margin-top: 28px; font-size: var(--t-sm); }
-
-  @media (max-width: 860px) {
-    .tm-head h2, .tm-lede, .tm-photo { grid-column: 1 / -1; grid-row: auto; }
-    .tm-row { grid-template-columns: 1fr; row-gap: 8px; }
-    .tm-date, .tm-title, .tm-text { grid-column: 1; }
-  }
-</style>

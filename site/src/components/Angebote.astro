@@ -1,60 +1,26 @@
 ---
-import Photo from './Photo.astro';
+import Ph from './Ph.astro';
+import Edge from './Edge.astro';
 import type { Content } from '../lib/i18n';
-interface Props { t: Content }
-const a = Astro.props.t.angebote;
+const a = (Astro.props as { t: Content }).t.angebote;
 ---
-<section class="an band" id="angebote" aria-labelledby="an-h" data-arcade>
-  <div class="an-pin" data-arcade-pin>
-    <div class="wrap an-head">
-      <h2 id="an-h">{a.title}</h2>
-      <div class="an-lede">
-        <p class="lede">{a.lede}</p>
-        <p class="small muted" data-todo="angebote">{a.todoNote}</p>
-      </div>
-    </div>
-    <div class="an-viewport" data-arcade-viewport tabindex="0">
-      <ul class="an-track" data-arcade-track>
-        <li class="an-photo">
-          <Photo shape="arch" ratio="2/3" format={a.photo.format} motiv={a.photo.motiv} light="seite" />
-        </li>
-        {a.items.map((it) => (
-          <li class="an-item arch-shape">
-            <svg class="an-arch" viewBox="0 0 100 148.88" preserveAspectRatio="none" aria-hidden="true"><use href="#bogen-linie" /></svg>
-            <div class="an-in">
-              <p class="an-meta" data-todo={it.todo ? 'angebote' : undefined}>{it.meta}</p>
-              <h3>{it.title}</h3>
-              <p class="an-text">{it.text}</p>
-            </div>
-          </li>
+<section class="band k eg" id="angebote" aria-labelledby="of-h">
+  <Edge />
+  <div class="wrap grid of-wrap">
+    <Ph shape="arch" class="of-photo" reveal format={a.photo.format} motiv={a.photo.motiv} />
+    <div class="of-main">
+      <h2 class="h2 rise" id="of-h">{a.title}</h2>
+      <p class="lede">{a.lede}</p>
+      <p class="of-note" data-todo="angebote">{a.todoNote}</p>
+      <div class="of-list">
+        {a.items.map((o) => (
+          <div class="of draw">
+            <h3 class="h3">{o.title}</h3>
+            <p>{o.text}</p>
+            <div class="when" data-todo={o.todo ? 'angebote' : undefined}>{o.meta}</div>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   </div>
 </section>
-
-<style>
-  .an { overflow: hidden; }
-  .an-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; row-gap: 20px; }
-  .an-head h2 { grid-column: 1 / span 6; }
-  .an-lede { grid-column: 8 / span 5; display: grid; gap: 12px; }
-  @media (max-width: 860px) { .an-head h2, .an-lede { grid-column: 1 / -1; } }
-
-  .an-viewport { margin-top: clamp(40px, 5vw, 72px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .an-viewport::-webkit-scrollbar { display: none; }
-  .an-viewport:focus-visible { outline: 2px solid var(--gul); outline-offset: -2px; }
-  .an-track { --w: clamp(250px, 24vw, 330px); display: flex; gap: clamp(16px, 2vw, 28px); width: max-content; padding-inline: max(var(--pad), calc((100vw - var(--max)) / 2)); }
-  .an-track > li { flex: none; width: var(--w); scroll-snap-align: start; }
-  .an-photo :global(.ph) { height: calc(var(--w) * 1.4888); aspect-ratio: auto; }
-
-  .an-item { position: relative; height: calc(var(--w) * 1.4888); color: var(--gul); }
-  .an-arch { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .an-in { position: absolute; inset: 0; display: grid; align-content: end; gap: 12px; padding: 0 clamp(18px, 2vw, 28px) clamp(22px, 2.4vw, 32px); }
-  .an-meta { justify-self: start; font-size: var(--t-xs); font-weight: 600; padding: 4px 9px; border: 1px solid var(--line-g); }
-  .an-item h3 { font-size: clamp(2rem, 1.4rem + 1.4vw, 2.75rem); }
-  .an-text { color: var(--muted-g); font-size: var(--t-sm); line-height: 1.5; min-height: 4.5em; }
-  @media (hover: hover) and (pointer: fine) {
-    .an-item :global(.bl) { transition: fill 0.35s var(--ease); }
-    .an-item:hover :global(.bl) { fill: rgb(78 15 36 / 0.05); }
-  }
-</style>

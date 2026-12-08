@@ -8,12 +8,5 @@ const { class: cls = '' } = Astro.props;
   <path class="ra-arch" d={pfade['ra-arch']} />
   <path class="ra-cut ra-stem" d={pfade['ra-stem']} />
   <path class="ra-cut ra-leaf" d={pfade['ra-leaf']} />
-  <path class="ra-cut ra-head" d={pfade['ra-head']} />
+  <path class="ra-cut ra-head" fill-rule="evenodd" d={pfade['ra-head']} />
 </svg>
-<style>
-  .rose { width: 100%; height: auto; overflow: visible; }
-  .ra-arch { fill: var(--acc); }
-  .ra-cut { fill: var(--gul); }
-  .ra-stem, .ra-head { transform-box: fill-box; transform-origin: 50% 100%; }
-  .ra-leaf { transform-box: fill-box; transform-origin: 0% 100%; }
-</style>

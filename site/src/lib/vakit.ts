@@ -38,22 +38,6 @@ export function naechstes(tag: Tag, jetztMin: number) {
   return i === -1 ? null : { index: i, rest: m[i] - jetztMin };
 }
 
-/** Punkt auf dem Sonnenbogen (viewBox 0 0 1000 300) für eine Uhrzeit in Minuten. */
-export const BOGEN = { cx: 500, cy: 280, rx: 470, ry: 250 };
-export function bogenPunkt(min: number) {
-  const t = Math.min(Math.max(min / 1440, 0), 1);
-  const a = Math.PI * t;
-  return { x: BOGEN.cx - BOGEN.rx * Math.cos(a), y: BOGEN.cy - BOGEN.ry * Math.sin(a) };
-}
-export function bogenPfad(von: number, bis: number, schritte = 48) {
-  let d = '';
-  for (let i = 0; i <= schritte; i++) {
-    const p = bogenPunkt(von + ((bis - von) * i) / schritte);
-    d += `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
-  }
-  return d;
-}
-
 export function datumText(key: string, lang: 'de' | 'tr') {
   return new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'de-DE', {
     weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC',

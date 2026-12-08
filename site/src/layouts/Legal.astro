@@ -14,7 +14,7 @@ const t = texte.de;
   <Header t={t} lang="de" home={false} alt={{ de: u(path), tr: u('/tr/') }} />
   <main id="inhalt" class="legal">
     <div class="wrap">
-      <p class="legal-tr small" lang="tr">Yasal metinler yalnızca Almanca olarak mevcuttur. <a class="link" href={u("/tr/")}>Türkçe ana sayfa</a></p>
+      <p class="legal-tr small" lang="tr">Yasal metinler yalnızca Almanca olarak mevcuttur. <a href={u("/tr/")}>Türkçe ana sayfa</a></p>
       <h1>{title}</h1>
       <div class="legal-body"><slot /></div>
     </div>
@@ -23,11 +23,12 @@ const t = texte.de;
   <script>import '../scripts/main.ts';</script>
 </Base>
 <style>
-  .legal { padding: calc(var(--hh) + clamp(48px, 7vw, 110px)) 0 var(--band); }
-  .legal h1 { font-size: var(--t-h2); margin: 18px 0 clamp(32px, 4vw, 56px); }
-  .legal-tr { color: var(--muted-g); }
+  .legal { background: var(--kalk); color: var(--ink); padding: clamp(48px, 7vw, 110px) 0 var(--pt); }
+  .legal:has(+ .eg) { padding-bottom: calc(var(--pt) + var(--eh) * .8); }
+  .legal h1 { font: 400 clamp(44px, 6.4vw, 96px)/.98 var(--d); letter-spacing: -.015em; color: var(--gul); margin: 18px 0 clamp(32px, 4vw, 56px); }
+  .legal-tr { font-size: 14px; color: var(--mut); }
   .legal-body { max-width: 44rem; display: grid; gap: 18px; }
-  .legal-body :global(h2) { font-size: var(--t-h3); margin-top: 28px; }
-  .legal-body :global(p), .legal-body :global(li) { color: var(--ink); }
+  .legal-body :global(h2) { font: 400 clamp(25px, 2.1vw, 31px)/1.1 var(--d); color: var(--gul); margin-top: 28px; }
+  .legal-body :global(p) { margin: 0; }
   .legal-body :global(ul) { list-style: disc; padding-left: 1.2em; display: grid; gap: 6px; }
 </style>

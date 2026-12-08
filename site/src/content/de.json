@@ -150,7 +150,11 @@
       "kicker": "Diese Woche · Freitag",
       "title": "Hayırlı cumalar",
       "hutbe": "Hutbe beginnt um",
-      "hutbeValue": "Uhrzeit folgt"
+      "hutbeValue": "Uhrzeit folgt",
+      "thisWeek": "Diese Woche",
+      "tomorrow": "Morgen",
+      "today": "Heute ist Freitag",
+      "todayPrefix": "Heute"
     },
     "photo": {
       "format": "Foto folgt, Panorama 21:8",
@@ -292,7 +296,10 @@
     "ref": "Verwendungszweck",
     "copy": "IBAN kopieren",
     "copied": "Kopiert",
-    "receipt": "Ob es eine Spendenquittung gibt, ergänzen wir hier."
+    "receipt": "Ob es eine Spendenquittung gibt, ergänzen wir hier.",
+    "ownPlaceholder": "Eigener Betrag",
+    "chooseAmount": "Bitte wählen Sie einen Betrag.",
+    "payPendingStatus": "Der PayPal-Link folgt in Kürze. Bis dahin gern per Überweisung."
   },
   "ueber": {
     "kicker": "Über uns",

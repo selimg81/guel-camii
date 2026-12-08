@@ -1,0 +1,13 @@
+---
+/**
+ * Bildfläche. Solange kein Foto da ist: beschrifteter Platzhalter (Format + Motiv) mit Lichtpunkt.
+ * Später ein Foto als Slot einsetzen: <Ph ...><Image src={...} alt="..." /></Ph>
+ */
+interface Props { shape?: 'arch' | 'r'; class?: string; format: string; motiv: string; reveal?: boolean }
+const { shape = 'r', class: cls = '', format, motiv, reveal = false } = Astro.props;
+const hasImage = Astro.slots.has('default');
+---
+<figure class:list={['ph', shape, cls, { reveal }]} data-todo={hasImage ? undefined : 'foto'}>
+  <div class="phi">{hasImage && <slot />}</div>
+  {!hasImage && <figcaption><b>{format}</b><span class="mot">{motiv}</span></figcaption>}
+</figure>

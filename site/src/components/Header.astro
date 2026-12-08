@@ -9,121 +9,33 @@ const base = home ? '' : homePath(lang);
 const href = (id: string) => `${base}#${id}`;
 const other = alt ?? { de: u('/'), tr: u('/tr/') };
 ---
-<header class="hd on-gul" class:list={[{ 'hd-home': home }]} data-header>
-  <div class="hd-in wrap">
-    <a class="hd-logo" href={home ? '#start' : homePath(lang)} aria-label="Gül Camii Bad Segeberg">
-      <Wordmark />
-    </a>
-    <nav class="hd-nav" aria-label={lang === 'tr' ? 'Ana menü' : 'Hauptmenü'}>
-      <ul>
-        {t.nav.filter((n) => !n.menuOnly).map((n) => <li><a href={href(n.id)}>{n.short}</a></li>)}
-      </ul>
+<header class:list={['hd', { top: home }]} id="hd" data-header>
+  <div class="wrap">
+    <a class="logo" href={home ? '#start' : homePath(lang)} aria-label="Gül Camii Bad Segeberg"><Wordmark /></a>
+    <nav class="nav" aria-label={lang === 'tr' ? 'Ana menü' : 'Hauptmenü'}>
+      <ul>{t.nav.filter((n) => !n.menuOnly).map((n) => <li><a href={href(n.id)}>{n.short}</a></li>)}</ul>
     </nav>
-    <a class="hd-chip" href={href('zeiten')} data-chip hidden>
-      <span class="hd-chip-l">{t.ui.next}</span>
-      <b data-chip-name></b>
-      <span data-chip-time></span>
-    </a>
-    <div class="hd-lang" role="group" aria-label={t.ui.language}>
+    {home && (
+      <a class="chip" href="#zeiten" data-chip>
+        <span>{t.ui.next}</span> <b data-chip-name></b><b data-chip-time></b>
+      </a>
+    )}
+    <div class="lng" role="group" aria-label={t.ui.language}>
       <a href={other.de} lang="de" hreflang="de" aria-current={lang === 'de' ? 'true' : undefined} data-lang="de">DE</a>
       <a href={other.tr} lang="tr" hreflang="tr" aria-current={lang === 'tr' ? 'true' : undefined} data-lang="tr">TR</a>
     </div>
-    <a class="btn btn-acc hd-donate" href={href('spenden')}>{t.ui.donate}</a>
-    <button class="hd-menu" type="button" popovertarget="sheet" aria-controls="sheet">
-      <span class="hd-burger" aria-hidden="true"></span>
-      <span class="sr">{t.ui.menu}</span>
-    </button>
+    <a class="btn acc give" href={href('spenden')}>{t.ui.donate}</a>
+    <button class="mbtn" type="button" popovertarget="sheet" aria-controls="sheet" aria-label={t.ui.menu}><span class="mtxt" aria-hidden="true"><span class="m-o">{t.ui.menu}</span><span class="m-c">{t.ui.close}</span></span><i aria-hidden="true"></i></button>
   </div>
 </header>
 
-<div id="sheet" class="sheet on-gul" popover>
+<div class="sheet" id="sheet" popover>
   <nav aria-label={t.ui.menu}>
-    <ul class="sheet-list">
-      {t.nav.map((n) => <li><a href={href(n.id)} data-close>{n.long}</a></li>)}
-    </ul>
+  <svg class="sheet-arch" viewBox="0 0 152 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><path pathLength="1" d="M0.5 220V106.3A112.3 112.3 0 0 1 76 0.8A112.3 112.3 0 0 1 151.5 106.3V220" /></svg>
+    <ul>{t.nav.map((n) => <li><a href={href(n.id)} data-close>{n.long}</a></li>)}</ul>
   </nav>
   <div class="sheet-foot">
-    <a class="btn btn-acc" href={href('spenden')} data-close>{t.ui.donateNow}</a>
-    <button class="btn" type="button" popovertarget="sheet" popovertargetaction="hide">{t.ui.close}</button>
+    {home && <a class="sheet-now" href="#zeiten" data-chip data-close><span>{t.ui.next}</span><b data-chip-name></b><b data-chip-time></b></a>}
+    <a class="btn acc" href={href('spenden')} data-close>{t.ui.donateNow}</a>
   </div>
 </div>
-
-<style>
-  .hd {
-    position: fixed; inset: 0 0 auto; z-index: 50; height: var(--hh);
-    transition: transform 0.35s var(--ease), background-color 0.3s;
-  }
-  .hd::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--line-k); opacity: 1; transition: opacity 0.3s; }
-  .hd-in { height: 100%; display: flex; align-items: center; gap: clamp(12px, 1.6vw, 28px); }
-  .hd-logo { flex: none; width: 74px; margin-right: auto; color: var(--kalk); padding: 6px 0; transition: opacity 0.3s var(--ease), transform 0.4s var(--ease); }
-  .hd-nav ul { display: flex; gap: clamp(14px, 1.6vw, 26px); }
-  .hd-nav a { position: relative; display: block; padding: 10px 0; font-size: var(--t-sm); font-weight: 500; text-decoration: none; color: var(--muted-k); transition: color 0.2s; }
-  .hd-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.25s var(--ease); }
-  .hd-nav a[aria-current='true'] { color: var(--kalk); }
-  .hd-nav a[aria-current='true']::after { transform: scaleX(1); }
-  @media (hover: hover) and (pointer: fine) {
-    .hd-nav a:hover { color: var(--kalk); }
-    .hd-nav a:hover::after { transform: scaleX(1); }
-  }
-
-  .hd-chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 12px; border: 1px solid var(--line-k); font-size: var(--t-xs); text-decoration: none; white-space: nowrap; transition: opacity 0.25s, transform 0.3s var(--ease), border-color 0.2s; }
-  .hd-chip-l { color: var(--muted-k); }
-  .hd-chip b { font-weight: 600; }
-  .hd-chip span:last-child { font-family: var(--d); font-size: 1.05rem; color: var(--acc); }
-  .hd-chip[hidden] { display: none; }
-  @media (hover: hover) and (pointer: fine) { .hd-chip:hover { border-color: var(--kalk); } }
-
-  .hd-lang { display: flex; border: 1px solid var(--line-k); }
-  .hd-lang a { min-width: 40px; min-height: 40px; display: grid; place-items: center; font-size: var(--t-xs); font-weight: 600; text-decoration: none; color: var(--muted-k); transition: background-color 0.2s, color 0.2s; }
-  .hd-lang a[aria-current='true'] { background: var(--kalk); color: var(--gul); }
-  @media (hover: hover) and (pointer: fine) { .hd-lang a:not([aria-current]):hover { color: var(--kalk); } }
-
-  .hd-donate { min-height: 40px; padding: 9px 18px; font-size: var(--t-sm); }
-
-  .hd-menu { display: none; width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; cursor: pointer; place-items: center; }
-  .hd-burger, .hd-burger::before { display: block; width: 22px; height: 1.5px; background: currentColor; position: relative; transition: transform 0.3s var(--ease); }
-  .hd-burger::before { content: ''; position: absolute; top: 7px; }
-  .hd-burger { transform: translateY(-3.5px); }
-
-  /* Startseite: über dem Hero ohne Logo (die große Wortmarke steht im Hero) */
-  :global(.js) .hd-home.at-top { background: transparent; }
-  :global(.js) .hd-home.at-top::after { opacity: 0; }
-  :global(.js) .hd-home.at-top .hd-logo { opacity: 0; visibility: hidden; transform: translateY(6px); pointer-events: none; transition: opacity 0.3s var(--ease), transform 0.4s var(--ease), visibility 0s 0.3s; }
-  :global(.js) .hd-home.at-top .hd-chip { opacity: 0; visibility: hidden; transform: translateY(-4px); pointer-events: none; }
-  .hd.tucked { transform: translateY(-100%); }
-  .hd:focus-within { transform: none; }
-
-  @media (max-width: 1099px) {
-    .hd-nav { display: none; }
-    .hd-menu { display: grid; }
-  }
-  @media (max-width: 380px) {
-    .hd-in { gap: 8px; }
-    .hd-logo { width: 58px; }
-    .hd-lang a { min-width: 32px !important; }
-    .hd-donate { padding-inline: 12px !important; }
-  }
-  @media (max-width: 640px) {
-    .hd-chip { display: none !important; }
-    .hd-lang a { min-width: 36px; }
-    .hd-donate { padding-inline: 14px; }
-  }
-
-  /* Menü als Blatt von unten (Popover: ohne JS bedienbar, Esc und Außenklick schließen) */
-  .sheet {
-    position: fixed; inset: auto 0 0; width: 100%; max-width: none; height: auto; max-height: calc(100dvh - 24px);
-    margin: 0; padding: 28px var(--pad) calc(24px + env(safe-area-inset-bottom));
-    border: 0; border-top: 1px solid var(--line-k); overflow: auto;
-    display: none; flex-direction: column; gap: 28px;
-    transform: translateY(100%);
-    transition: transform 0.42s var(--drawer), display 0.42s allow-discrete, overlay 0.42s allow-discrete;
-  }
-  .sheet:popover-open { display: flex; transform: none; }
-  @starting-style { .sheet:popover-open { transform: translateY(100%); } }
-  .sheet::backdrop { background: rgb(42 8 20 / 0.5); opacity: 0; transition: opacity 0.3s, display 0.3s allow-discrete, overlay 0.3s allow-discrete; }
-  .sheet:popover-open::backdrop { opacity: 1; }
-  @starting-style { .sheet:popover-open::backdrop { opacity: 0; } }
-  .sheet-list { display: grid; }
-  .sheet-list a { display: block; padding: 10px 0; font: 400 clamp(1.9rem, 8vw, 2.6rem) / 1.1 var(--d); text-decoration: none; border-bottom: 1px solid var(--line-k); }
-  .sheet-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-</style>

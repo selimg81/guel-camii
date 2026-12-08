@@ -1,38 +1,20 @@
 ---
-import Photo from './Photo.astro';
+import Ph from './Ph.astro';
+import Edge from './Edge.astro';
 import type { Content } from '../lib/i18n';
-interface Props { t: Content }
-const u = Astro.props.t.ueber;
-const words = u.statement.split(' ');
+const ue = (Astro.props as { t: Content }).t.ueber;
 ---
-<section class="ub band on-kalk2" id="ueber" aria-labelledby="ub-h">
-  <div class="wrap">
-    <h2 id="ub-h" class="sr">{u.kicker}</h2>
-    <p class="ub-statement" data-words>
-      {words.map((w, i) => <><span class="ub-w">{w}</span>{i < words.length - 1 ? ' ' : ''}</>)}
-    </p>
-  </div>
-  <div class="wrap grid ub-grid">
-    <div class="ub-text">
-      <p class="lede">{u.text}</p>
-      <dl class="ub-facts">
-        {u.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+<section class="band ab eg" id="ueber" aria-labelledby="ab-h">
+  <Edge />
+  <div class="wrap grid">
+    <div class="ab-text">
+      <h2 class="h2 rise" id="ab-h">{ue.kicker}</h2>
+      <p class="lede">{ue.statement}</p>
+      <p>{ue.text}</p>
+      <dl class="facts draw">
+        {ue.facts.map((f) => <><dt>{f.label}</dt><dd><span data-todo="verein">{f.value}</span></dd></>)}
       </dl>
     </div>
-    <div class="ub-photo" data-reveal>
-      <Photo shape="rect" ratio="3/2" tone="kalk" light="morgen" format={u.photo.format} motiv={u.photo.motiv} />
-    </div>
+    <Ph class="ab-photo" reveal format={ue.photo.format} motiv={ue.photo.motiv} />
   </div>
 </section>
-
-<style>
-  .ub-statement { font: 400 clamp(2.1rem, 1.2rem + 3.4vw, 5.25rem) / 1.06 var(--d); letter-spacing: -0.014em; max-width: 19em; text-wrap: balance; }
-  .ub-grid { margin-top: clamp(56px, 7vw, 110px); align-items: end; row-gap: 40px; }
-  .ub-text { grid-column: 1 / span 5; display: grid; gap: 36px; }
-  .ub-facts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--gul); }
-  .ub-facts div { padding-top: 14px; }
-  .ub-facts dt { font-size: var(--t-sm); color: var(--muted-g); }
-  .ub-facts dd { font: 400 clamp(2.4rem, 1.6rem + 2vw, 3.6rem) / 1 var(--d); margin-top: 6px; color: var(--gul); }
-  .ub-photo { grid-column: 7 / span 6; }
-  @media (max-width: 860px) { .ub-text, .ub-photo { grid-column: 1 / -1; } }
-</style>

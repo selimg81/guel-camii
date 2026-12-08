@@ -1,79 +1,35 @@
 ---
-import Photo from './Photo.astro';
-import Leaf from './Leaf.astro';
+import Ph from './Ph.astro';
+import Edge from './Edge.astro';
+import pfade from '../data/pfade.json';
 import type { Content, Lang } from '../lib/i18n';
 interface Props { t: Content; lang: Lang }
 const { t, lang } = Astro.props;
 const c = t.cuma;
-// nächster Freitag (Build-Fallback, im Browser aktualisiert)
-const d = new Date();
-d.setDate(d.getDate() + ((5 - d.getDay() + 7) % 7));
-const freitag = new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'de-DE', { day: 'numeric', month: 'long', timeZone: 'Europe/Berlin' }).format(d);
-const row = Array.from({ length: 6 });
 ---
-<section class="cu band on-gul-dk" id="cuma" aria-labelledby="cu-h">
-  <div class="cu-marquee" aria-hidden="true" data-marquee>
-    <div class="cu-track" data-marquee-track>
-      {[0, 1].map(() => (
-        <span class="cu-run">{row.map(() => (<><span>{c.marquee}</span><Leaf class="cu-leaf" /></>))}</span>
-      ))}
-    </div>
-  </div>
-
-  <div class="wrap grid cu-body">
-    <div class="cu-text">
-      <p class="label cu-kicker" lang="tr">{c.kicker}</p>
-      <h2 id="cu-h">{c.title}</h2>
-      <p class="lede muted">{c.text}</p>
-      <dl class="cu-facts">
-        {c.facts.map((f) => (
-          <div><dt>{f.label}</dt><dd data-todo={f.todo ? 'cuma' : undefined}>{f.value}</dd></div>
-        ))}
+<section class="band cuma eg" id="cuma" aria-labelledby="cuma-h">
+  <Edge />
+  <div class="wrap grid">
+    <div class="c-text">
+      <h2 class="h2 rise" id="cuma-h" lang="tr">{c.kicker}</h2>
+      <p class="lede">{c.title}</p>
+      <p>{c.text}</p>
+      <dl class="facts draw">
+        {c.facts.map((f) => <><dt>{f.label}</dt><dd data-todo={f.todo ? 'cuma' : undefined}>{f.value}</dd></>)}
       </dl>
     </div>
-    <aside class="cu-card on-gul" aria-label={c.card.title}>
-      <p class="cu-card-k">{c.card.kicker}</p>
-      <p class="cu-card-date" data-friday>{freitag}</p>
-      <p class="cu-card-t" lang="tr">{c.card.title}</p>
-      <p class="cu-card-h">{c.card.hutbe} <b data-todo="hutbe">{c.card.hutbeValue}</b></p>
-    </aside>
-  </div>
-  <div class="wrap">
-    <Photo shape="rect" ratio="21/8" format={c.photo.format} motiv={c.photo.motiv} light="seite" class="cu-photo" />
+    <div class="c-tile" data-friday data-lang={lang} data-labels={JSON.stringify(c.card)}>
+      <div>
+        <div class="t-top" data-fri-lab>{c.card.thisWeek}</div>
+        <div class="t-date" data-fri-date>{lang === 'tr' ? 'Cuma' : 'Freitag'}</div>
+        <div class="hc" lang="tr">{c.card.title}</div>
+      </div>
+      <div>
+        <div class="t-lab">{c.card.hutbe}</div>
+        <div class="t-time"><span data-todo="hutbe">{c.card.hutbeValue}</span></div>
+      </div>
+      <div class="t-foot"><span>Gül Camii Bad Segeberg</span><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d={pfade.symbol} /></svg></div>
+    </div>
+    <Ph class="c-photo" reveal format={c.photo.format} motiv={c.photo.motiv} />
   </div>
 </section>
-
-<style>
-  .cu { padding-top: clamp(40px, 6vw, 88px); overflow: hidden; }
-  .cu-marquee { overflow: hidden; border-block: 1px solid var(--line-k); padding-block: clamp(10px, 1.4vw, 20px); }
-  .cu-track { display: flex; width: max-content; will-change: transform; }
-  .cu-run { display: flex; align-items: center; flex: none; font: 400 clamp(3.4rem, 2rem + 6vw, 9rem) / 1 var(--d); letter-spacing: -0.015em; white-space: nowrap; }
-  .cu-run > span { padding-inline: 0.28em; }
-  .cu-run :global(.cu-leaf) { width: 0.22em; color: var(--acc); transform: rotate(32deg); }
-  :global(html:not(.js)) .cu-track, :global(html.no-motion) .cu-track { animation: none; }
-
-  .cu-body { margin-top: clamp(56px, 7vw, 110px); align-items: start; row-gap: 48px; }
-  .cu-text { grid-column: 1 / span 7; display: grid; gap: 24px; }
-  .cu-kicker { color: var(--acc); }
-  .cu-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-k); margin-top: 12px; }
-  .cu-facts div { padding: 16px 16px 0 0; }
-  .cu-facts dt { font-size: var(--t-sm); color: var(--muted-k); }
-  .cu-facts dd { margin-top: 4px; font: 400 var(--t-lg) / 1.3 var(--d); }
-
-  .cu-card { grid-column: 9 / span 4; padding: clamp(24px, 3vw, 40px); display: grid; gap: 6px; border: 1px solid var(--line-k); position: relative; }
-  .cu-card-k { font-size: var(--t-sm); color: var(--muted-k); }
-  .cu-card-date { font: 400 var(--t-h3) / 1.1 var(--d); }
-  .cu-card-t { margin-top: 28px; font: 400 clamp(2rem, 1.4rem + 1.6vw, 3rem) / 1 var(--d); color: var(--acc); }
-  .cu-card-h { margin-top: 10px; font-size: var(--t-sm); color: var(--muted-k); }
-  .cu-card-h b { color: var(--kalk); font-weight: 600; }
-
-  :global(.cu-photo) { margin-top: clamp(56px, 7vw, 110px); }
-
-  @media (max-width: 960px) {
-    .cu-text, .cu-card { grid-column: 1 / -1; }
-    .cu-facts { grid-template-columns: 1fr; }
-    .cu-facts div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line-k); }
-    .cu-facts dd { margin: 0; text-align: right; }
-    :global(.cu-photo) { aspect-ratio: 4 / 3; }
-  }
-</style>

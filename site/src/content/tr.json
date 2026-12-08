@@ -150,7 +150,11 @@
       "kicker": "Bu hafta · Cuma",
       "title": "Hayırlı cumalar",
       "hutbe": "Hutbe saati",
-      "hutbeValue": "eklenecek"
+      "hutbeValue": "eklenecek",
+      "thisWeek": "Bu hafta",
+      "tomorrow": "Yarın",
+      "today": "Bugün cuma",
+      "todayPrefix": "Bugün"
     },
     "photo": {
       "format": "Fotoğraf gelecek, panorama 21:8",
@@ -292,7 +296,10 @@
     "ref": "Açıklama",
     "copy": "IBAN’ı kopyala",
     "copied": "Kopyalandı",
-    "receipt": "Bağış makbuzu bilgisi buraya eklenecek."
+    "receipt": "Bağış makbuzu bilgisi buraya eklenecek.",
+    "ownPlaceholder": "Başka miktar",
+    "chooseAmount": "Lütfen bir miktar seçin.",
+    "payPendingStatus": "PayPal bağlantısı yakında eklenecek. O zamana kadar havale ile bağış yapabilirsiniz."
   },
   "ueber": {
     "kicker": "Hakkımızda",

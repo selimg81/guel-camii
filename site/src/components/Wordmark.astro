@@ -1,18 +1,13 @@
 ---
 /** Wortmarke „Gül“: Buchstaben + zwei Ü-Blätter. Pfade unverändert aus logos/pfade-animation.json. */
 import pfade from '../data/pfade.json';
-interface Props { class?: string; id?: string; label?: string }
-const { class: cls = '', id, label } = Astro.props;
+interface Props { class?: string; id?: string; label?: string; anim?: boolean; play?: boolean }
+const { class: cls = '', id, label, anim = false, play = false } = Astro.props;
 ---
-<span class:list={['wm', cls]} id={id} role={label ? 'img' : undefined} aria-label={label}>
+<span class:list={['wm', cls, { wanim: anim, play }]} id={id} role={label ? 'img' : undefined} aria-label={label}>
   <svg viewBox="-8 -181 351 192" aria-hidden="true" focusable="false">
-    <path class="wm-letters" d={pfade.letters} />
-    <g transform="translate(213.6 -121.2) rotate(-32)"><path class="wm-leaf wm-leaf-l" d={pfade.leaf} /></g>
-    <g transform="translate(231.6 -121.2) rotate(32)"><path class="wm-leaf wm-leaf-r" d={pfade.leaf} /></g>
+    <path class="letters" d={pfade.letters} />
+    <g transform="translate(213.6 -121.2) rotate(-32)"><path class="leaf leaf-l" d={pfade.leaf} /></g>
+    <g transform="translate(231.6 -121.2) rotate(32)"><path class="leaf leaf-r" d={pfade.leaf} /></g>
   </svg>
 </span>
-<style>
-  .wm { display: block; color: inherit; }
-  .wm svg { width: 100%; height: auto; fill: currentColor; overflow: visible; }
-  .wm-leaf { transform-box: fill-box; transform-origin: 50% 100%; }
-</style>

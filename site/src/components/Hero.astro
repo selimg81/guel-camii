@@ -1,108 +1,73 @@
 ---
 import Wordmark from './Wordmark.astro';
-import Photo from './Photo.astro';
-import bogen from '../data/bogen.json';
-import type { Content } from '../lib/i18n';
-interface Props { t: Content }
-const { t } = Astro.props;
-// Schleier: große Fläche mit ausgeschnittenem Spitzbogen (evenodd). Beim Scrollen
-// wird der Schleier vergrößert, man geht durch das Tor.
-const veil = `M-3000 -3000H3100V3150H-3000Z${bogen.archNorm}`;
----
-<section class="hero on-gul" id="start" aria-labelledby="hero-h">
-  <div class="hero-stage" data-hero>
-    <div class="hero-room" data-hero-room>
-      <Photo shape="rect" ratio="4/5" format={t.hero.photo.format} motiv={t.hero.photo.motiv} light="morgen" caption={false} class="hero-photo" />
-      <p class="hero-cap" data-hero-cap><span>{t.hero.photo.format}</span>{t.hero.photo.motiv}</p>
-    </div>
-    <div class="hero-door" data-hero-door>
-      <svg class="hero-veil" viewBox={`0 0 100 ${bogen.archH}`} aria-hidden="true" focusable="false">
-        <path fill-rule="evenodd" d={veil} />
-      </svg>
-    </div>
+import Ph from './Ph.astro';
+import Edge from './Edge.astro';
+import type { Content, Lang } from '../lib/i18n';
+import { berlinJetzt, countdownText, datumText, minuten, naechstes, naechsterTag } from '../lib/vakit';
+import { istBeispiel, tagDaten } from '../lib/vakit-daten';
+interface Props { t: Content; lang: Lang }
+const { t, lang } = Astro.props;
+const h = t.hero, z = t.zeiten;
 
-    <div class="hero-copy wrap" data-hero-copy>
-      <h1 id="hero-h" class="hero-h">
-        <span class="sr">Gül Camii. </span>
-        <Wordmark class="hero-word intro-word" />
-        <span class="hero-slogan intro-line">{t.hero.slogan}</span>
-      </h1>
-      <div class="hero-side intro-line">
-        <p class="hero-lede">{t.hero.lede}</p>
-        <a class="link" href="#besuch">{t.hero.visit}</a>
-      </div>
+// Statischer Stand vom Build-Tag. Im Browser übernimmt src/scripts/vakit.ts.
+const jetzt = berlinJetzt();
+const heute = tagDaten(jetzt.key);
+const beispiel = istBeispiel(jetzt.key);
+const n = heute ? naechstes(heute, jetzt.min) : null;
+const morgen = !n ? tagDaten(naechsterTag(jetzt.key)) : undefined;
+const nextIdx = n ? n.index : 0;
+const rest = n ? n.rest : morgen && heute ? minuten(morgen)[0] + 1440 - jetzt.min : 0;
+const left = heute ? (n ? '' : `${z.tomorrow}, `) + countdownText(rest, z) : '';
+const zeiten = heute ? heute.map((v, i) => (i === 0 && !n && morgen ? morgen[0] : v)) : ['–', '–', '–', '–', '–', '–'];
+const labels = { countdown: z.countdown, countdownMin: z.countdownMin, countdownNow: z.countdownNow, tomorrow: z.tomorrow, noData: z.noData };
+---
+<section class="hero" id="start" aria-label="Gül Camii">
+  <div class="wrap facade">
+    <div class="h-title">
+      <h1 class="h1"><span class="sr">Gül Camii. </span><Wordmark class="h-mark" id="heroWord" anim play /><span class="t1">{h.slogan}</span></h1>
     </div>
-    <a class="hero-cue intro-line" href="#zeiten" aria-hidden="true" tabindex="-1"><span>{t.ui.scroll}</span><i></i></a>
+    <div class="h-lede">
+      <p>{h.lede}</p>
+      <a href="#besuch">{h.visit}</a>
+    </div>
+    <Ph shape="arch" class="a1" format={h.photos[0].format} motiv={h.photos[0].motiv} />
+    <Ph shape="arch" class="a2" format={h.photo.format} motiv={h.photo.motiv} />
+    <Ph shape="arch" class="a3" format={h.photos[1].format} motiv={h.photos[1].motiv} />
+  </div>
+
+  <div class="board" id="zeiten" data-vakit data-lang={lang} data-labels={JSON.stringify(labels)}>
+    <div class="wrap">
+      <div class="b-head">
+        <h2 data-i="0">{z.title}</h2>
+        <p class="b-date" data-i="1" data-vakit-date>{datumText(jetzt.key, lang)}</p>
+        {beispiel && <p class="tag" data-i="2" data-todo="gebetszeiten" data-vakit-example>{z.example}</p>}
+      </div>
+      <div>
+        <div class="b-next" aria-hidden="true">
+          <div><div class="bn-l">{z.nextLabel}</div><div class="bn-n" data-bn-name>{z.names[nextIdx].tr}</div></div>
+          <div><div class="bn-t" data-bn-time>{zeiten[nextIdx]}</div><div class="bn-c" data-bn-left>{left}</div></div>
+          <span class="vp" data-bn-bar></span>
+        </div>
+        <ol class="vk">
+          {z.names.map((nm, i) => (
+            <li class:list={['v', { next: heute && i === nextIdx, past: heute && (n ? i < nextIdx : true) && !(i === 0 && !n) }]} data-i={i} aria-current={heute && i === nextIdx ? 'time' : undefined}>
+              <span class="vn">{nm.tr}</span>
+              {lang === 'de' && nm.de && <span class="vs">{nm.de.replace('gebet', '­gebet').replace('aufgang', '­aufgang')}</span>}
+              <span class="vt">{zeiten[i]}</span>
+              <span class="vc" data-count>{heute && i === nextIdx ? left : ''}</span>
+              <span class="vp" aria-hidden="true"></span>
+            </li>
+          ))}
+        </ol>
+        <p class="sr" aria-live="polite" data-vakit-live></p>
+      </div>
+      {beispiel && <p class="b-note" data-vakit-example>{z.note}</p>}
+    </div>
+  </div>
+
+  <div class="wrap lede-m">
+    <Edge />
+    <p>{h.lede}</p>
+    <a href="#besuch">{h.visit}</a>
   </div>
 </section>
-
-<style>
-  .hero { position: relative; }
-  .hero-stage { position: relative; height: 100svh; min-height: 600px; overflow: hidden; }
-
-  /* Raum hinter dem Tor */
-  .hero-room { position: absolute; inset: 0; }
-  .hero-room :global(.hero-photo) { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; }
-  .hero-cap { position: absolute; left: var(--pad); bottom: clamp(20px, 4vh, 40px); max-width: 34ch; font-size: var(--t-xs); line-height: 1.45; color: var(--kalk); opacity: 0; }
-  .hero-cap span { display: block; font-weight: 600; }
-
-  /* Tor: unten mittig, Höhe aus dem Viewport */
-  .hero-door {
-    --h: min(58svh, 640px);
-    position: absolute; left: 50%; bottom: 0;
-    height: var(--h); width: calc(var(--h) * 100 / 148.88);
-    translate: -50% 0;
-    transform-origin: 50% 58%;
-    color: var(--gul);
-    will-change: transform;
-  }
-  .hero-veil { width: 100%; height: 100%; overflow: visible; fill: currentColor; }
-
-  .hero-copy { position: relative; z-index: 2; height: 100%; display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; grid-template-rows: auto 1fr; align-content: start; padding-top: calc(var(--hh) + clamp(8px, 3vh, 40px)); pointer-events: none; }
-  .hero-copy a { pointer-events: auto; }
-  .hero-h { display: contents; font: inherit; }
-  :global(.hero-word) { grid-column: 1 / -1; justify-self: center; width: clamp(220px, 30vw, 460px); color: var(--kalk); }
-  .hero-slogan { grid-column: 1; grid-row: 2; align-self: end; margin-bottom: clamp(28px, 7vh, 80px); font: 400 clamp(1.9rem, 1rem + 2.6vw, 3.4rem) / 1.02 var(--d); letter-spacing: -0.012em; max-width: 9em; text-wrap: balance; }
-  .hero-side { grid-column: 3; grid-row: 2; align-self: end; justify-self: end; margin-bottom: clamp(28px, 7vh, 80px); max-width: 23rem; display: grid; gap: 18px; justify-items: start; }
-  .hero-lede { font-size: var(--t-lg); line-height: 1.5; color: var(--muted-k); }
-
-  .hero-cue { position: absolute; left: 50%; bottom: 0; z-index: 3; translate: -50% 0; display: grid; justify-items: center; gap: 10px; padding-bottom: 14px; font-size: var(--t-xs); font-weight: 600; color: var(--kalk); text-decoration: none; pointer-events: none; }
-  .hero-cue i { display: block; width: 1px; height: 44px; background: linear-gradient(var(--kalk), transparent); transform-origin: top; animation: cue 2.4s var(--io) infinite; }
-  @keyframes cue { 0% { transform: scaleY(0); } 45% { transform: scaleY(1); transform-origin: top; } 55% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
-
-  @media (max-width: 860px) {
-    .hero-stage { min-height: 640px; }
-    .hero-door { --h: min(42svh, 440px); }
-    .hero-copy { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; justify-items: start; }
-    :global(.hero-word) { justify-self: start; width: min(62vw, 300px); }
-    .hero-slogan { grid-column: 1; grid-row: 2; align-self: start; margin: 18px 0 0; font-size: clamp(1.75rem, 8vw, 2.4rem); }
-    .hero-side { grid-column: 1; grid-row: 3; align-self: start; justify-self: start; margin: 16px 0 0; gap: 12px; max-width: 30rem; }
-    .hero-lede { font-size: var(--t-md); line-height: 1.45; }
-    .hero-cue { display: none; }
-  }
-
-  /* Intro (einmal pro Sitzung): Licht geht im Tor an, Wortmarke steigt, Blätter wachsen */
-  @media (prefers-reduced-motion: no-preference) {
-    :global(html.js:not(.intro-seen):not(.no-motion)) .hero-room { animation: lightOn 1.6s 0.1s var(--ease) both; }
-    :global(html.js:not(.intro-seen):not(.no-motion)) :global(.intro-word .wm-letters) { animation: rise 1.1s 0.15s var(--ease) both; }
-    :global(html.js:not(.intro-seen):not(.no-motion)) :global(.intro-word .wm-leaf) { animation: sprout 0.8s 0.95s cubic-bezier(0.3, 1.25, 0.5, 1) both; }
-    :global(html.js:not(.intro-seen):not(.no-motion)) :global(.intro-word .wm-leaf-r) { animation-delay: 1.05s; }
-    :global(html.js:not(.intro-seen):not(.no-motion)) .intro-line { animation: fadeUp 0.9s var(--ease) both; }
-    :global(html.js:not(.intro-seen):not(.no-motion)) .hero-slogan { animation-delay: 0.55s; }
-    :global(html.js:not(.intro-seen):not(.no-motion)) .hero-side { animation-delay: 0.7s; }
-    :global(html.js:not(.intro-seen):not(.no-motion)) .hero-cue { animation-delay: 1.3s; }
-  }
-  @keyframes lightOn { from { opacity: 0; filter: brightness(0.4); } to { opacity: 1; filter: none; } }
-  @keyframes rise { from { opacity: 0; transform: translateY(18%); } to { opacity: 1; transform: none; } }
-  @keyframes sprout { from { opacity: 0; transform: scale(0.2) rotate(-14deg); } to { opacity: 1; transform: none; } }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-</style>
-<style>
-  /* Licht genau hinter dem Tor */
-  .hero-room :global(.ph-img) {
-    background-image:
-      radial-gradient(32% 40% at 50% 66%, rgb(244 163 181 / 0.42), transparent 70%),
-      radial-gradient(60% 55% at 50% 100%, #7a2140, transparent 75%),
-      linear-gradient(#3a0a1a, #2a0814) !important;
-  }
-</style>

@@ -2,50 +2,20 @@
 import Rose from './Rose.astro';
 import Wordmark from './Wordmark.astro';
 import type { Content } from '../lib/i18n';
-interface Props { t: Content }
-const w = Astro.props.t.warum;
+const w = (Astro.props as { t: Content }).t.warum;
+const steps = [{ title: w.title, text: w.intro, todo: true }, ...w.steps.map((s) => ({ ...s, todo: false }))];
 ---
-<section class="wg on-gul" id="warum" aria-labelledby="wg-h" data-rose>
-  <div class="wrap grid wg-in" data-rose-pin>
-    <div class="wg-stage" aria-hidden="true">
-      <Rose class="wg-rose" />
-      <Wordmark class="wg-word" />
+<section class="rs" id="warum" aria-labelledby="rs-h">
+  <div class="wrap rs-in">
+    <div class="rs-stage" id="rsStage">
+      <Rose />
+      <Wordmark class="rs-word" id="rsWord" anim />
     </div>
-    <div class="wg-text">
-      <p class="label wg-kicker">{w.kicker}</p>
-      <h2 id="wg-h">{w.title}</h2>
-      <p class="lede wg-intro">{w.intro}</p>
-      <ol class="wg-steps">
-        {w.steps.map((s, i) => (
-          <li class="wg-step" data-step={i}>
-            <h3>{s.title}</h3>
-            <p class="muted">{s.text}</p>
-          </li>
-        ))}
-      </ol>
+    <div class="rs-steps">
+      <h2 class="h2" id="rs-h">{w.kicker}</h2>
+      {steps.map((s) => (
+        <div class="step"><h3 class="h3">{s.title}</h3><p data-todo={s.todo ? 'imam' : undefined}>{s.text}</p></div>
+      ))}
     </div>
   </div>
 </section>
-
-<style>
-  .wg { padding-block: var(--band); overflow: hidden; }
-  .wg-in { align-items: center; row-gap: 56px; min-height: calc(100svh - var(--hh) - 2 * var(--band)); }
-  .wg-stage { grid-column: 1 / span 5; display: grid; justify-items: center; gap: clamp(24px, 3vw, 44px); }
-  :global(.wg-rose) { width: min(100%, 400px); }
-  :global(.wg-word) { width: min(60%, 240px); color: var(--kalk); }
-  .wg-text { grid-column: 7 / span 6; display: grid; gap: 20px; }
-  .wg-kicker { color: var(--acc); }
-  .wg-intro { color: var(--kalk); }
-  .wg-steps { margin-top: 20px; border-top: 1px solid var(--line-k); counter-reset: s; }
-  .wg-step { padding: 18px 0 18px 44px; border-bottom: 1px solid var(--line-k); position: relative; transition: opacity 0.4s var(--ease); }
-  .wg-step::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 20px; font: 400 1.4rem/1 var(--d); color: var(--acc); }
-  .wg-step h3 { font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem); }
-  .wg-step p { margin-top: 6px; }
-  :global(.js) .wg.gs .wg-step { opacity: 0.32; }
-  :global(.js) .wg.gs .wg-step.on { opacity: 1; }
-  @media (max-width: 960px) {
-    .wg-stage, .wg-text { grid-column: 1 / -1; }
-    :global(.wg-rose) { width: min(70%, 320px); }
-    .wg-in { min-height: 0; }
-  }
-</style>

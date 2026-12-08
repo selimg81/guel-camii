@@ -104,15 +104,16 @@ netlify.toml             Build und Header
 
 ## Bewegung
 
-Ein Konzept, „Durch das Tor“:
+Grundlage ist der Prototyp aus dem Paket (Portal, Bögen, Vakit-Tafel, Rose im Tor). Seine Bewegungen sind übernommen und verfeinert, dazu kommen neue:
 
-- **Hero:** Beim Scrollen öffnet sich der Spitzbogen, man geht hindurch in den Gebetsraum.
-- **Gebetszeiten:** Ein Sonnenbogen zeichnet sich, der Punkt „Jetzt“ wandert an die aktuelle Uhrzeit.
-- **Freitag:** Laufband „Hayırlı cumalar“, Tempo und Richtung folgen dem Scrollen.
-- **Angebote:** Arkade aus Spitzbögen, fährt am Desktop horizontal vorbei (am Handy wischen).
-- **Neubau:** Der Bogen konstruiert sich mit Zirkel wie ein Bauplan.
-- **Über uns:** Das Statement hellt sich Wort für Wort auf.
-- **Warum Gül:** Die Rose wächst im Tor (Bogen, Stiel, Blatt, Kopf), danach treiben die Ü-Blätter aus.
+- **Einstieg:** Die drei Bögen wachsen von unten, das Licht darin setzt sich, die Wortmarke treibt ihre Ü-Blätter aus, danach baut sich die Vakit-Tafel Zelle für Zelle auf.
+- **Licht im Portal:** Am Desktop folgt der Lichtpunkt in den Bögen gedämpft der Maus.
+- **Bogenkanten:** Jeder Farbwechsel zwischen zwei Bändern ist ein flacher Spitzbogen (`Edge.astro`), der beim Scrollen aufsteigt: das nächste Band öffnet sich wie ein Tor.
+- **Vakit-Tafel:** Das nächste Gebet füllt sich von unten mit dem Akzent, eine feine Linie zeigt, wie viel Zeit seit dem letzten Gebet vergangen ist.
+- **Überschriften** steigen aus einer Kante auf, **Bilder** öffnen sich von unten und setzen sich, **Linien** (Fakten, Angebote, Termine, Spendenblock) werden wie auf einem Bauplan gezogen.
+- **Neubau:** Der Bogen konstruiert sich mit Zirkel und Maßlinie wie ein Bauplan (bewusst ohne Spendenstand).
+- **Warum Gül:** Die Rose wächst gepinnt im Tor, die Schritte daneben werden nacheinander aktiv.
+- **Menü (Handy):** Vorhang von oben, Einträge gestaffelt, der Spitzbogen zeichnet sich im Hintergrund, aktueller Abschnitt mit kleinem Bogen markiert.
 - **Fuß:** Die große Wortmarke treibt ihre Blätter aus.
 
 Gepinnte Abschnitte nur ab 900 px Breite. Bei „Bewegung reduzieren“ steht alles sofort im Endzustand. Ohne JavaScript ist die Seite vollständig lesbar und bedienbar (Menü als Popover, Spendenauswahl als Radio-Buttons, FAQ als `<details>`).

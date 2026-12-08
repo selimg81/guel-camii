@@ -1,118 +1,54 @@
 ---
+import Edge from './Edge.astro';
 import type { Content } from '../lib/i18n';
 import { SPENDEN, isTodo } from '../config';
-interface Props { t: Content }
-const s = Astro.props.t.spenden;
+const s = (Astro.props as { t: Content }).t.spenden;
 const betrag = SPENDEN.standardBetrag;
 const paypalOk = SPENDEN.paypalBestaetigt && !isTodo(SPENDEN.paypal);
-const payHref = `${SPENDEN.paypal}/${betrag}EUR`;
+const [vor, nach] = s.payBtn.split('{n}');
 ---
-<section class="sp band" id="spenden" aria-labelledby="sp-h" data-donate
-  data-paypal={paypalOk ? SPENDEN.paypal : ''} data-btn={s.payBtn} data-copied={s.copied} data-copy={s.copy}>
-  <div class="wrap grid sp-in">
-    <div class="sp-main">
-      <h2 id="sp-h">{s.title}</h2>
+<section class="band k sp eg" id="spenden" aria-labelledby="sp-h">
+  <Edge />
+  <div class="wrap grid">
+    <div class="sp-head">
+      <h2 class="h2 rise" id="sp-h">{s.title}</h2>
       <p class="lede">{s.lede}</p>
-
-      <fieldset class="sp-field">
-        <legend class="label">{s.purposeLabel}</legend>
-        <div class="seg seg-2" data-seg>
-          {s.purposes.map((p, i) => (
-            <label class="seg-opt">
-              <input type="radio" name="zweck" value={p.id} data-ref={p.ref} checked={i === 0} />
-              <span>{p.label}</span>
-            </label>
-          ))}
-          <span class="seg-ind" aria-hidden="true"></span>
-        </div>
-      </fieldset>
-
-      <fieldset class="sp-field">
-        <legend class="label">{s.amountLabel}</legend>
-        <div class="seg seg-4" data-seg>
-          {SPENDEN.betraege.map((b) => (
-            <label class="seg-opt">
-              <input type="radio" name="betrag" value={b} checked={b === betrag} />
-              <span>{b} €</span>
-            </label>
-          ))}
-          <span class="seg-ind" aria-hidden="true"></span>
-        </div>
-        <label class="sp-own">
-          <span class="small">{s.ownLabel}</span>
-          <span class="sp-own-in"><input type="number" inputmode="numeric" min="1" step="1" name="eigen" placeholder="75" /><span aria-hidden="true">€</span></span>
-        </label>
-      </fieldset>
-
-      {paypalOk
-        ? <a class="btn btn-acc sp-pay" href={payHref} rel="noopener" data-pay>{s.payBtn.replace('{n}', String(betrag))}</a>
-        : <p class="sp-pay-wrap"><span class="btn btn-acc sp-pay is-off" aria-disabled="true" data-pay>{s.payBtn.replace('{n}', String(betrag))}</span><span class="small" data-todo="paypal">{s.payPending}</span></p>}
-      <p class="small muted">{s.fee}</p>
     </div>
-
-    <div class="sp-bank on-gul">
-      <h3>{s.transfer}</h3>
-      <dl>
-        <div><dt>{s.holder}</dt><dd>{SPENDEN.kontoinhaber}</dd></div>
-        <div class="sp-iban"><dt>{s.iban}</dt><dd><span class="sp-iban-v" data-iban data-todo={SPENDEN.ibanBestaetigt ? undefined : 'iban'}>{SPENDEN.iban}</span></dd></div>
-        <div><dt>{s.bic}</dt><dd data-todo={isTodo(SPENDEN.bic) ? 'bic' : undefined}>{isTodo(SPENDEN.bic) ? s.bicTodo : SPENDEN.bic}</dd></div>
-        <div><dt>{s.ref}</dt><dd lang="de" data-ref-out>{s.purposes[0].ref}</dd></div>
+    <form class="form draw" data-donate data-paypal={paypalOk ? SPENDEN.paypal : ''} data-pending={s.payPendingStatus} data-choose={s.chooseAmount} data-copied={s.copied} data-copy={s.copy}>
+      <fieldset>
+        <legend>{s.purposeLabel}</legend>
+        <div class="opts">
+          {s.purposes.map((p, i) => (
+            <label class="opt"><input type="radio" name="zweck" value={p.id} data-ref={p.ref} checked={i === 0} /><span>{p.label}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>{s.amountLabel}</legend>
+        <div class="opts">
+          {SPENDEN.betraege.map((b) => (
+            <label class="opt"><input type="radio" name="betrag" value={b} checked={b === betrag} /><span>{b} €</span></label>
+          ))}
+          <label class="amt-own"><span class="sr">{s.ownLabel}</span><input name="eigen" inputmode="decimal" autocomplete="off" placeholder={s.ownPlaceholder} /><span aria-hidden="true">€</span></label>
+        </div>
+      </fieldset>
+      {paypalOk
+        ? <a class="btn acc pay" href={`${SPENDEN.paypal}/${betrag}EUR`} rel="noopener" data-pay><span>{vor}<span class="num">{betrag}</span>{nach}</span></a>
+        : <button type="button" class="btn acc pay" data-pay><span>{vor}<span class="num">{betrag}</span>{nach}</span></button>}
+      <p class="status" role="status" aria-live="polite" data-status></p>
+      <p class="fee">{s.fee}</p>
+    </form>
+    <div class="bank draw">
+      <h3 class="h3">{s.transfer}</h3>
+      <dl class="facts">
+        <dt>{s.holder}</dt><dd>{SPENDEN.kontoinhaber}</dd>
+        <dt>{s.iban}</dt><dd><span class="iban" data-iban data-todo={SPENDEN.ibanBestaetigt ? undefined : 'iban'}>{SPENDEN.iban}</span></dd>
+        <dt>{s.bic}</dt><dd data-todo={isTodo(SPENDEN.bic) ? 'bic' : undefined}>{isTodo(SPENDEN.bic) ? s.bicTodo : SPENDEN.bic}</dd>
+        <dt>{s.ref}</dt><dd lang="de" data-ref-out>{s.purposes[0].ref}</dd>
       </dl>
-      <button class="btn sp-copy" type="button" data-copy-btn hidden>{s.copy}</button>
-      <p class="small muted" data-todo="spendenquittung">{s.receipt}</p>
+      <div><button class="btn solid copy" type="button" data-copy-btn hidden>{s.copy}</button></div>
+      <p class="fee" data-todo="spendenquittung">{s.receipt}</p>
       <p class="sr" aria-live="polite" data-copy-live></p>
     </div>
   </div>
 </section>
-
-<style>
-  .sp-in { align-items: start; row-gap: 48px; }
-  .sp-main { grid-column: 1 / span 6; display: grid; gap: 28px; justify-items: start; min-width: 0; }
-  .sp-field { border: 0; padding: 0; margin: 0; width: 100%; min-inline-size: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .sp-field legend { padding: 0; margin-bottom: 10px; }
-
-  .seg { position: relative; display: grid; border: 1px solid var(--gul); isolation: isolate; }
-  .seg-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .seg-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .seg-opt { position: relative; cursor: pointer; }
-  .seg-opt + .seg-opt { border-left: 1px solid var(--line-g); }
-  .seg-opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-  .seg-opt span { display: grid; place-items: center; min-height: 54px; font-weight: 600; transition: color 0.25s var(--ease); }
-  .seg-opt:has(input:checked) span { color: var(--kalk); }
-  .seg-opt:has(input:focus-visible) { outline: 2px solid var(--gul); outline-offset: 2px; z-index: 2; }
-  /* Ohne JS: gefüllter Hintergrund am gewählten Feld; mit JS gleitet der Indikator */
-  .seg-opt:has(input:checked) { background: var(--gul); }
-  :global(.js) .seg[data-ready] .seg-opt:has(input:checked) { background: transparent; }
-  .seg-ind { position: absolute; z-index: -1; top: 0; left: 0; width: var(--w, 0); height: var(--h, 100%); transform: translate(var(--x, 0), var(--y, 0)); background: var(--gul); display: none; transition: transform 0.35s var(--ease), width 0.35s var(--ease); }
-  :global(.js) .seg[data-ready] .seg-ind { display: block; }
-  .seg[data-custom] .seg-ind { opacity: 0; }
-
-  .sp-own { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; width: min(100%, 260px); }
-  .sp-own-in { display: flex; align-items: center; border-bottom: 1px solid var(--gul); }
-  .sp-own input { flex: 1; min-width: 0; width: 0; border: 0; background: transparent; padding: 10px 0; font: 400 1.6rem/1 var(--d); color: inherit; appearance: textfield; -moz-appearance: textfield; }
-  .sp-own input::-webkit-outer-spin-button, .sp-own input::-webkit-inner-spin-button { -webkit-appearance: none; }
-  .sp-own input:focus { outline: none; }
-  .sp-own-in:has(input:focus-visible) { outline: 2px solid var(--gul); outline-offset: 4px; }
-  .sp-own-in span { font: 400 1.6rem/1 var(--d); }
-
-  .sp-pay { min-height: 60px; padding-inline: 32px; font-size: var(--t-lg); }
-  .sp-pay.is-off { cursor: not-allowed; opacity: 0.65; }
-  .sp-pay-wrap { display: grid; gap: 10px; justify-items: start; }
-
-  .sp-bank { grid-column: 8 / span 5; padding: clamp(28px, 3.4vw, 48px); display: grid; gap: 22px; justify-items: start; }
-  .sp-bank dl { width: 100%; }
-  .sp-bank dl div { padding: 12px 0; border-bottom: 1px solid var(--line-k); display: grid; gap: 4px; }
-  .sp-bank dt { font-size: var(--t-sm); color: var(--muted-k); }
-  .sp-iban-v { font: 400 clamp(1.4rem, 1rem + 1vw, 1.9rem) / 1.2 var(--d); letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
-  .sp-copy { min-height: 46px; }
-  .sp-copy[data-done] { background: var(--kalk); color: var(--gul); border-color: var(--kalk); }
-
-  @media (max-width: 960px) {
-    .sp-main, .sp-bank { grid-column: 1 / -1; }
-  }
-  @media (max-width: 420px) {
-    .seg-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .seg-4 .seg-opt:nth-child(3) { border-left: 0; }
-    .seg-4 .seg-opt:nth-child(n + 3) { border-top: 1px solid var(--line-g); }
-  }
-</style>

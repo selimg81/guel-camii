@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Hero from './Hero.astro';
-import Zeiten from './Zeiten.astro';
 import Cuma from './Cuma.astro';
 import Angebote from './Angebote.astro';
 import Termine from './Termine.astro';
@@ -13,7 +12,6 @@ import Warum from './Warum.astro';
 import Besuch from './Besuch.astro';
 import Kontakt from './Kontakt.astro';
 import Footer from './Footer.astro';
-import bogen from '../data/bogen.json';
 import { texte, homePath, type Lang } from '../lib/i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -21,15 +19,9 @@ const t = texte[lang];
 ---
 <Base lang={lang} title={t.meta.title} description={t.meta.description} path={homePath(lang)} alternates={{ de: '/', tr: '/tr/' }} ogAlt={t.meta.ogAlt} jsonLd>
   <a class="skip" href="#inhalt" id="top">{t.ui.skip}</a>
-  <svg width="0" height="0" class="sr" aria-hidden="true" focusable="false">
-    <symbol id="bogen-linie" viewBox="0 0 100 148.88" preserveAspectRatio="none">
-      <path class="bl" d={bogen.archNorm} fill="transparent" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" />
-    </symbol>
-  </svg>
   <Header t={t} lang={lang} />
   <main id="inhalt">
-    <Hero t={t} />
-    <Zeiten t={t} lang={lang} />
+    <Hero t={t} lang={lang} />
     <Cuma t={t} lang={lang} />
     <Angebote t={t} />
     <Termine t={t} />
