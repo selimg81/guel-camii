@@ -137,8 +137,8 @@ button { font: inherit; color: inherit; }
 .arch-shape { container-type: inline-size; }
 .arch-shape > .arch-fill {
   position: absolute; inset: 0;
-  -webkit-mask: url('/arch-top.svg') top / 100% auto no-repeat, linear-gradient(#000 0 0) bottom / 100% calc(100% - 69cqw) no-repeat;
-  mask: url('/arch-top.svg') top / 100% auto no-repeat, linear-gradient(#000 0 0) bottom / 100% calc(100% - 69cqw) no-repeat;
+  -webkit-mask: url('../assets/arch-top.svg') top / 100% auto no-repeat, linear-gradient(#000 0 0) bottom / 100% calc(100% - 69cqw) no-repeat;
+  mask: url('../assets/arch-top.svg') top / 100% auto no-repeat, linear-gradient(#000 0 0) bottom / 100% calc(100% - 69cqw) no-repeat;
 }
 
 /* ── Bewegung: Grundzustände nur mit JS und ohne reduzierte Bewegung ── */

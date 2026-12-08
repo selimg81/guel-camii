@@ -2,11 +2,12 @@
 import Wordmark from './Wordmark.astro';
 import type { Content, Lang } from '../lib/i18n';
 import { homePath } from '../lib/i18n';
+import { u } from '../lib/url';
 interface Props { t: Content; lang: Lang; home?: boolean; alt?: { de: string; tr: string } }
 const { t, lang, home = true, alt } = Astro.props;
 const base = home ? '' : homePath(lang);
 const href = (id: string) => `${base}#${id}`;
-const other = alt ?? { de: '/', tr: '/tr/' };
+const other = alt ?? { de: u('/'), tr: u('/tr/') };
 ---
 <header class="hd on-gul" class:list={[{ 'hd-home': home }]} data-header>
   <div class="hd-in wrap">
@@ -87,14 +88,20 @@ const other = alt ?? { de: '/', tr: '/tr/' };
   /* Startseite: über dem Hero ohne Logo (die große Wortmarke steht im Hero) */
   :global(.js) .hd-home.at-top { background: transparent; }
   :global(.js) .hd-home.at-top::after { opacity: 0; }
-  :global(.js) .hd-home.at-top .hd-logo { opacity: 0; transform: translateY(6px); pointer-events: none; }
-  :global(.js) .hd-home.at-top .hd-chip { opacity: 0; transform: translateY(-4px); pointer-events: none; }
+  :global(.js) .hd-home.at-top .hd-logo { opacity: 0; visibility: hidden; transform: translateY(6px); pointer-events: none; transition: opacity 0.3s var(--ease), transform 0.4s var(--ease), visibility 0s 0.3s; }
+  :global(.js) .hd-home.at-top .hd-chip { opacity: 0; visibility: hidden; transform: translateY(-4px); pointer-events: none; }
   .hd.tucked { transform: translateY(-100%); }
   .hd:focus-within { transform: none; }
 
   @media (max-width: 1099px) {
     .hd-nav { display: none; }
     .hd-menu { display: grid; }
+  }
+  @media (max-width: 380px) {
+    .hd-in { gap: 8px; }
+    .hd-logo { width: 58px; }
+    .hd-lang a { min-width: 32px !important; }
+    .hd-donate { padding-inline: 12px !important; }
   }
   @media (max-width: 640px) {
     .hd-chip { display: none !important; }

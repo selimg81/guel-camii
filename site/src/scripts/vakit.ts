@@ -3,7 +3,7 @@ import { berlinJetzt, bogenPunkt, bogenPfad, countdownText, datumText, minuten, 
 type Labels = { countdown: string; countdownMin: string; countdownNow: string; tomorrow: string; noData: string };
 const cache: Record<string, Promise<Jahr | null>> = {};
 const ladeJahr = (j: string) =>
-  (cache[j] ??= fetch(`/vakitler/${j}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  (cache[j] ??= fetch(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/vakitler/${j}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
 
 async function tag(key: string): Promise<{ t?: Tag; beispiel: boolean }> {
   const j = await ladeJahr(key.slice(0, 4));

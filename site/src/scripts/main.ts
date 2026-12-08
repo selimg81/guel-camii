@@ -49,18 +49,19 @@ function initHeader() {
 }
 
 /* ── Sprache merken ────────────────────────────────────── */
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 function initLang() {
   $$<HTMLAnchorElement>('[data-lang]').forEach((a) =>
     a.addEventListener('click', () => {
       try { localStorage.setItem('gc-lang', a.dataset.lang!); } catch {}
-      if (location.hash && a.pathname.match(/^\/(tr\/)?$/)) a.hash = location.hash;
+      if (location.hash && (a.pathname === BASE + '/' || a.pathname === BASE + '/tr/')) a.hash = location.hash;
     }),
   );
   const lang = document.documentElement.lang;
   let stored: string | null = null;
   try { stored = localStorage.getItem('gc-lang'); } catch {}
   const fromSite = document.referrer && new URL(document.referrer).origin === location.origin;
-  if (stored === 'tr' && lang === 'de' && location.pathname === '/' && !location.hash && !fromSite) location.replace('/tr/');
+  if (stored === 'tr' && lang === 'de' && location.pathname === BASE + '/' && !location.hash && !fromSite) location.replace(BASE + '/tr/');
 }
 
 /* ── Spenden ───────────────────────────────────────────── */

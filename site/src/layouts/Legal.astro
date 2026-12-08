@@ -4,16 +4,17 @@ import Base from './Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { texte } from '../lib/i18n';
+import { u } from '../lib/url';
 interface Props { title: string; path: string }
 const { title, path } = Astro.props;
 const t = texte.de;
 ---
 <Base lang="de" title={`${title} · Gül Camii`} description={`${title} der Website der Gül Camii Bad Segeberg.`} path={path}>
   <a class="skip" href="#inhalt" id="top">{t.ui.skip}</a>
-  <Header t={t} lang="de" home={false} alt={{ de: path, tr: '/tr/' }} />
+  <Header t={t} lang="de" home={false} alt={{ de: u(path), tr: u('/tr/') }} />
   <main id="inhalt" class="legal">
     <div class="wrap">
-      <p class="legal-tr small" lang="tr">Yasal metinler yalnızca Almanca olarak mevcuttur. <a class="link" href="/tr/">Türkçe ana sayfa</a></p>
+      <p class="legal-tr small" lang="tr">Yasal metinler yalnızca Almanca olarak mevcuttur. <a class="link" href={u("/tr/")}>Türkçe ana sayfa</a></p>
       <h1>{title}</h1>
       <div class="legal-body"><slot /></div>
     </div>

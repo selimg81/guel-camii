@@ -67,13 +67,13 @@ const payHref = `${SPENDEN.paypal}/${betrag}EUR`;
 
 <style>
   .sp-in { align-items: start; row-gap: 48px; }
-  .sp-main { grid-column: 1 / span 6; display: grid; gap: 28px; justify-items: start; }
-  .sp-field { border: 0; padding: 0; margin: 0; width: 100%; display: grid; gap: 10px; }
+  .sp-main { grid-column: 1 / span 6; display: grid; gap: 28px; justify-items: start; min-width: 0; }
+  .sp-field { border: 0; padding: 0; margin: 0; width: 100%; min-inline-size: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .sp-field legend { padding: 0; margin-bottom: 10px; }
 
   .seg { position: relative; display: grid; border: 1px solid var(--gul); isolation: isolate; }
-  .seg-2 { grid-template-columns: repeat(2, 1fr); }
-  .seg-4 { grid-template-columns: repeat(4, 1fr); }
+  .seg-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seg-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .seg-opt { position: relative; cursor: pointer; }
   .seg-opt + .seg-opt { border-left: 1px solid var(--line-g); }
   .seg-opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
@@ -87,12 +87,12 @@ const payHref = `${SPENDEN.paypal}/${betrag}EUR`;
   :global(.js) .seg[data-ready] .seg-ind { display: block; }
   .seg[data-custom] .seg-ind { opacity: 0; }
 
-  .sp-own { display: grid; gap: 6px; width: min(100%, 260px); }
+  .sp-own { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; width: min(100%, 260px); }
   .sp-own-in { display: flex; align-items: center; border-bottom: 1px solid var(--gul); }
-  .sp-own input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 10px 0; font: 400 1.6rem/1 var(--d); color: inherit; appearance: textfield; -moz-appearance: textfield; }
+  .sp-own input { flex: 1; min-width: 0; width: 0; border: 0; background: transparent; padding: 10px 0; font: 400 1.6rem/1 var(--d); color: inherit; appearance: textfield; -moz-appearance: textfield; }
   .sp-own input::-webkit-outer-spin-button, .sp-own input::-webkit-inner-spin-button { -webkit-appearance: none; }
   .sp-own input:focus { outline: none; }
-  .sp-own-in:focus-within { box-shadow: 0 1px 0 var(--gul); }
+  .sp-own-in:has(input:focus-visible) { outline: 2px solid var(--gul); outline-offset: 4px; }
   .sp-own-in span { font: 400 1.6rem/1 var(--d); }
 
   .sp-pay { min-height: 60px; padding-inline: 32px; font-size: var(--t-lg); }
@@ -111,7 +111,7 @@ const payHref = `${SPENDEN.paypal}/${betrag}EUR`;
     .sp-main, .sp-bank { grid-column: 1 / -1; }
   }
   @media (max-width: 420px) {
-    .seg-4 { grid-template-columns: repeat(2, 1fr); }
+    .seg-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .seg-4 .seg-opt:nth-child(3) { border-left: 0; }
     .seg-4 .seg-opt:nth-child(n + 3) { border-top: 1px solid var(--line-g); }
   }

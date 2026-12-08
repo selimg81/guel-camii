@@ -2,10 +2,11 @@
 /* ENTWURF: vor der Veröffentlichung rechtlich prüfen lassen (Datenschutz, Netlify-DPA, Speicherfristen). */
 import Legal from '../layouts/Legal.astro';
 import { SITE } from '../config';
+import { u } from '../lib/url';
 ---
 <Legal title="Datenschutz" path="/datenschutz/">
   <h2>Verantwortlich</h2>
-  <p>{SITE.verein}, {SITE.strasse}, {SITE.plz} {SITE.ort}. E-Mail: <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>. Weitere Angaben im <a class="link" href="/impressum/">Impressum</a>.</p>
+  <p>{SITE.verein}, {SITE.strasse}, {SITE.plz} {SITE.ort}. E-Mail: <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>. Weitere Angaben im <a class="link" href={u("/impressum/")}>Impressum</a>.</p>
 
   <h2>Hosting</h2>
   <p>Diese Website liegt bei Netlify, Inc., <span data-todo="netlify-anschrift">San Francisco, USA (vollständige Anschrift aus dem DPA übernehmen)</span>. Mit Netlify besteht ein Vertrag zur Auftragsverarbeitung (Data Processing Agreement). Die Übermittlung in die USA stützt sich auf <span data-todo="dpa">das EU-US Data Privacy Framework bzw. die EU-Standardvertragsklauseln</span>.</p>

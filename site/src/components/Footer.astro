@@ -2,6 +2,7 @@
 import Wordmark from './Wordmark.astro';
 import type { Content, Lang } from '../lib/i18n';
 import { homePath } from '../lib/i18n';
+import { u } from '../lib/url';
 import { SITE, SPENDEN } from '../config';
 interface Props { t: Content; lang: Lang; home?: boolean }
 const { t, lang, home = true } = Astro.props;
@@ -23,8 +24,8 @@ const year = new Date().getFullYear();
     <div class="ft-legal">
       <p class="ft-h">{f.legal}</p>
       <ul>
-        <li><a href="/impressum/" hreflang="de">{f.impressum}</a></li>
-        <li><a href="/datenschutz/" hreflang="de">{f.datenschutz}</a></li>
+        <li><a href={u("/impressum/")} hreflang="de">{f.impressum}</a></li>
+        <li><a href={u("/datenschutz/")} hreflang="de">{f.datenschutz}</a></li>
       </ul>
       {f.legalNote && <p class="small muted">{f.legalNote}</p>}
     </div>

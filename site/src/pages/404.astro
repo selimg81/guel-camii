@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Rose from '../components/Rose.astro';
 import { texte } from '../lib/i18n';
+import { u } from '../lib/url';
 const de = texte.de.notFound, tr = texte.tr.notFound;
 ---
 <Base lang="de" title="Seite nicht gefunden · Gül Camii" description={de.text} path="/404/" bodyClass="nf-body">
@@ -11,12 +12,12 @@ const de = texte.de.notFound, tr = texte.tr.notFound;
       <div class="nf-text">
         <h1>{de.title}</h1>
         <p class="lede muted">{de.text}</p>
-        <a class="btn btn-acc" href="/">{de.back}</a>
+        <a class="btn btn-acc" href={u("/")}>{de.back}</a>
       </div>
       <div class="nf-text" lang="tr">
         <p class="nf-tr">{tr.title}</p>
         <p class="lede muted">{tr.text}</p>
-        <a class="btn" href="/tr/">{tr.back}</a>
+        <a class="btn" href={u("/tr/")}>{tr.back}</a>
       </div>
     </div>
   </main>

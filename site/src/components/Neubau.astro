@@ -79,6 +79,7 @@ const ml = { x: W - r, y: K }, mr = { x: r, y: K };
   .nb-cap { position: absolute; left: 50%; top: 58%; translate: -50% 0; width: min(46%, 240px); text-align: center; font-size: var(--t-xs); color: var(--muted-k); line-height: 1.45; }
   .nb-cap span { display: block; color: var(--kalk); font-weight: 600; margin-bottom: 4px; }
   .nb-photo { margin-top: clamp(56px, 7vw, 110px); }
+  @media (max-width: 560px) { .nb-cap { font-size: 0; } .nb-cap span { font-size: var(--t-xs); } }
 
   @media (max-width: 960px) {
     .nb-text, .nb-plan { grid-column: 1 / -1; }

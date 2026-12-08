@@ -13,7 +13,7 @@ const a = Astro.props.t.angebote;
         <p class="small muted" data-todo="angebote">{a.todoNote}</p>
       </div>
     </div>
-    <div class="an-viewport" data-arcade-viewport>
+    <div class="an-viewport" data-arcade-viewport tabindex="0">
       <ul class="an-track" data-arcade-track>
         <li class="an-photo">
           <Photo shape="arch" ratio="2/3" format={a.photo.format} motiv={a.photo.motiv} light="seite" />
@@ -42,6 +42,7 @@ const a = Astro.props.t.angebote;
 
   .an-viewport { margin-top: clamp(40px, 5vw, 72px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
   .an-viewport::-webkit-scrollbar { display: none; }
+  .an-viewport:focus-visible { outline: 2px solid var(--gul); outline-offset: -2px; }
   .an-track { --w: clamp(250px, 24vw, 330px); display: flex; gap: clamp(16px, 2vw, 28px); width: max-content; padding-inline: max(var(--pad), calc((100vw - var(--max)) / 2)); }
   .an-track > li { flex: none; width: var(--w); scroll-snap-align: start; }
   .an-photo :global(.ph) { height: calc(var(--w) * 1.4888); aspect-ratio: auto; }
